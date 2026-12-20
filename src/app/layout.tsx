@@ -18,17 +18,24 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Mr Eagle (@web3eaglealpha) — Web3 Marketer & Growth Strategist",
+  title: "Mr Eagle · Henry Raymond — Web3 Marketer & Growth Strategist",
   description:
-    "Portfolio of Mr Eagle (Henry Raymond) — Web3 marketer, growth strategist, community builder, and content operator.",
+    "I build for Web3 teams: Positioning, GTM, Growth, Community, and Content Marketing.",
   icons: {
     icon: "/images/eagle-avatar.jpg",
   },
   openGraph: {
-    title: "Mr Eagle (@web3eaglealpha) — Web3 Marketer & Growth Strategist",
+    siteName: "Mr Eagle · Henry Raymond",
+    title: "Mr Eagle · Henry Raymond — Web3 Marketer & Growth Strategist",
     description:
       "I build for Web3 teams: Positioning, GTM, Growth, Community, and Content Marketing.",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Mr Eagle · Henry Raymond — Web3 Marketer & Growth Strategist",
+    description:
+      "I build for Web3 teams: Positioning, GTM, Growth, Community, and Content Marketing.",
   },
 };
 
