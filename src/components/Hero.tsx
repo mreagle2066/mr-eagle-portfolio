@@ -1,0 +1,231 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { IDENTITY_SLIDES, MARQUEE_TEAMS } from "@/data/portfolio";
+
+interface HeroProps {
+  activeIdentity: number;
+  onSelectIdentity: (index: number) => void;
+  onPauseChange: (paused: boolean) => void;
+}
+
+export function Hero({
+  activeIdentity,
+  onSelectIdentity,
+  onPauseChange,
+}: HeroProps) {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      setScrollY(Math.min(window.scrollY, 500));
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const cardShift = scrollY * -0.03;
+  const backdropShift = scrollY * 0.045;
+
+  return (
+    <section
+      id="top"
+      className="relative overflow-hidden bg-[#16110D] pt-12 pb-4 sm:pt-20 sm:pb-6"
+    >
+      {/* Subtle warm chestnut radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[520px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(143,61,14,0.18)_0%,rgba(23,50,61,0.12)_48%,transparent_72%)] blur-2xl"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
+        <div className="grid items-center gap-10 md:grid-cols-[1.12fr_0.88fr] md:gap-12 lg:gap-16">
+          {/* Left Column */}
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#5CC0D4]/30 bg-[#17323D]/70 px-3.5 py-1.5 shadow-warm">
+              <span className="h-2 w-2 rounded-full bg-[#F5C156]" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#BCE4ED]">
+                WEB3 MARKETING OPERATOR
+              </span>
+            </div>
+
+            <h1 className="mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.65rem]">
+              I build the stories and systems that move{" "}
+              <span className="relative inline-block italic text-[#5CC0D4]">
+                Web3 projects
+                <svg
+                  viewBox="0 0 260 18"
+                  fill="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M3 12.5C64 4.5 162 2.5 257 10.5"
+                    stroke="#C96524"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              .
+            </h1>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
+              >
+                Work with me
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F3ECE0]/22 bg-[#241C15] px-6 py-3.5 text-sm font-medium text-[#F3ECE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5CC0D4] hover:bg-[#17323D]"
+              >
+                Explore my work
+                <ArrowDownRight className="h-4 w-4 text-[#F5C156]" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column */}
+          <div
+            className="relative mx-auto w-full max-w-[440px] md:ml-auto md:mr-0"
+            onMouseEnter={() => onPauseChange(true)}
+            onMouseLeave={() => onPauseChange(false)}
+          >
+            {/* Burnt sienna & golden amber offset frame with subtle parallax */}
+            <div
+              aria-hidden="true"
+              style={{
+                transform: `translate3d(0, ${backdropShift}px, 0)`,
+              }}
+              className="pointer-events-none absolute -bottom-3.5 -right-3.5 left-3.5 top-3.5 rounded-[2rem] border border-[#F5C156]/35 bg-gradient-to-br from-[#B55014] to-[#7A350B] will-change-transform sm:-bottom-5 sm:-right-5 sm:left-5 sm:top-5"
+            />
+
+            {/* Top availability badge */}
+            <div
+              style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
+              className="relative z-20 mb-3 inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-4 py-1.5 shadow-warm will-change-transform sm:absolute sm:-top-4 sm:left-6 sm:mb-0"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#5CC0D4]" />
+              <span className="text-xs font-medium text-[#F3ECE0]">
+                Available for the right build
+              </span>
+            </div>
+
+            {/* Main rounded square rotating showcase */}
+            <div
+              style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
+              className="relative z-10 aspect-square overflow-hidden rounded-[2rem] border border-[#F5C156]/35 bg-[#110D0A] shadow-warm-lg will-change-transform"
+            >
+              {IDENTITY_SLIDES.map((slide, index) => {
+                const isActive = index === activeIdentity;
+                return (
+                  <img
+                    key={slide.src}
+                    src={slide.src}
+                    alt={slide.alt}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-700 ease-in-out ${
+                      isActive
+                        ? "opacity-100 scale-100"
+                        : "pointer-events-none opacity-0 scale-[1.03]"
+                    }`}
+                  />
+                );
+              })}
+
+              {/* Top-right identity switcher pill */}
+              <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-[#F3ECE0]/20 bg-[#14100C]/80 p-1 backdrop-blur-sm">
+                {IDENTITY_SLIDES.map((slide, index) => {
+                  const isActive = index === activeIdentity;
+                  return (
+                    <button
+                      key={slide.name}
+                      type="button"
+                      onClick={() => onSelectIdentity(index)}
+                      aria-label={`Show ${slide.name}`}
+                      aria-pressed={isActive}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 ${
+                        isActive
+                          ? "bg-[#F5C156] text-[#14100C]"
+                          : "text-[#F3ECE0]/80 hover:text-[#F3ECE0]"
+                      }`}
+                    >
+                      {slide.name}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Subtle editorial gradient overlay */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#110D0A]/92 via-[#110D0A]/45 to-transparent p-6 pt-16 sm:p-7">
+                <p className="font-serif text-xl font-medium italic text-[#F3ECE0] sm:text-2xl">
+                  Believe actions.
+                </p>
+                <p className="mt-1 text-xs font-medium tracking-wide text-[#C8BBA8] sm:text-sm">
+                  Positioning ideas into momentum.
+                </p>
+              </div>
+            </div>
+
+            {/* Lower badge */}
+            <div className="relative z-20 mt-3 inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#241C15] px-4 py-2 shadow-warm sm:absolute sm:-bottom-4 sm:right-6 sm:mt-0">
+              <span className="h-2 w-2 rounded-full bg-[#C96524]" />
+              <span className="text-xs font-semibold tracking-wide text-[#F3ECE0]">
+                Position · Build · Grow
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Horizontal scrolling brand strip */}
+      <div className="relative mt-16 border-y border-[#F5C156]/30 bg-gradient-to-r from-[#17323D] via-[#1E4352] to-[#17323D] py-5 shadow-warm sm:mt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#17323D] to-transparent sm:w-24"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#17323D] to-transparent sm:w-24"
+        />
+        <div className="overflow-hidden">
+          <div className="animate-marquee items-center">
+            {[...MARQUEE_TEAMS, ...MARQUEE_TEAMS].map((team, index) => (
+              <div key={`${team}-${index}`} className="flex items-center px-3">
+                <div className="inline-flex items-center gap-3 rounded-full border border-[#F5C156]/30 bg-[#14100C] px-5 py-2 shadow-warm transition-colors duration-200 hover:border-[#F5C156]">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-[#F5C156]"
+                  />
+                  <span className="whitespace-nowrap font-serif text-sm font-medium tracking-wide text-[#F3ECE0] sm:text-base">
+                    {team}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

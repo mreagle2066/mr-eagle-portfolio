@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  /* Eagle Mascot Palette — Deep Umber, Warm Chestnut, Hoodie Teal, Burnt Scarf & Golden Beak */
+  --bg-page: #16110D;
+  --bg-elevated: #1F1812;
+  --bg-card: #241C15;
+  --bg-card-deep: #1A140F;
+  --bg-teal-surface: #17323D;
+  --bg-teal-card: #1C3B48;
+  --bg-scarf: #8F3D0E;
+  --bg-deepest: #110D0A;
+  --bg-nav-idle: rgba(22, 17, 13, 0.82);
+  --bg-nav-scrolled: rgba(17, 13, 10, 0.94);
+
+  --text-primary: #F3ECE0;
+  --text-secondary: #C8BBA8;
+  --text-muted: #A39482;
+
+  --accent-amber: #F5C156;
+  --accent-amber-deep: #E5A93B;
+  --accent-scarf: #C96524;
+  --accent-scarf-dark: #B55014;
+  --accent-teal: #5CC0D4;
+  --accent-teal-mid: #3B6D7E;
+  --accent-teal-soft: #BCE4ED;
+
+  --border-subtle: rgba(243, 236, 224, 0.12);
+  --border-amber: rgba(245, 193, 86, 0.28);
+  --border-teal: rgba(92, 192, 212, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fraunces), Georgia, serif;
+  }
+
+  ::selection {
+    background-color: #F5C156;
+    color: #14100C;
+  }
+}
+
+.shadow-warm {
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.48),
+    0 4px 12px -4px rgba(17, 13, 10, 0.35);
+}
+
+.shadow-warm-lg {
+  box-shadow: 0 24px 52px -16px rgba(0, 0, 0, 0.62),
+    0 8px 22px -6px rgba(201, 101, 36, 0.14);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes identity-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-identity-enter {
+  animation: identity-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-identity-enter {
+    animation: none;
+  }
+}

@@ -1,0 +1,15 @@
+# Dependencies
+/node_modules
+
+# Next.js
+/.next/
+/out/
+
+# Local form submissions
+/data/
+
+# Misc
+.DS_Store
+*.log
+.env*.local
+tsconfig.tsbuildinfo
