@@ -78,7 +78,7 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 rounded-full bg-[#F5C156] px-8 py-4 text-base font-semibold text-[#14100C] shadow-warm-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
                 >
-                  <span>Book a Call on Telegram</span>
+                  <span>Send a Message on Telegram</span>
                   <SocialIcon id="telegram" />
                 </a>
 
