@@ -15,7 +15,6 @@ import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 
 export function PortfolioPage() {
-  const [selectedProjectType, setSelectedProjectType] = useState<string>("");
   const [activeIdentity, setActiveIdentity] = useState(0);
   const [identityPaused, setIdentityPaused] = useState(false);
 
@@ -45,14 +44,10 @@ export function PortfolioPage() {
         <HighlightStats />
         <About />
         <WorkSection />
-        <Capabilities
-          onSelectCapability={(projectType) =>
-            setSelectedProjectType(projectType)
-          }
-        />
+        <Capabilities />
         <Approach />
         <ProofOfWork />
-        <Contact selectedProjectType={selectedProjectType} />
+        <Contact />
       </main>
       <Footer />
     </div>

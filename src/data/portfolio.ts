@@ -429,21 +429,3 @@ export const POW_SLOTS: PowSlot[] = [
     imageSrc: "/images/pow/pow-13.jpg",
   },
 ];
-
-export const PROJECT_TYPES = [
-  "Positioning & GTM",
-  "Growth strategy",
-  "Community systems",
-  "Content marketing",
-  "Operations / project management",
-  "Business development",
-  "Something else",
-] as const;
-
-export const BUDGET_RANGES = [
-  "Under $5k",
-  "$5k – $15k",
-  "$15k – $50k",
-  "$50k+",
-  "Not sure yet",
-] as const;

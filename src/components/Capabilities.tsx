@@ -22,11 +22,7 @@ const ICON_MAP: Record<CapabilityItem["iconName"], LucideIcon> = {
   Handshake,
 };
 
-interface CapabilitiesProps {
-  onSelectCapability?: (projectType: string) => void;
-}
-
-export function Capabilities({ onSelectCapability }: CapabilitiesProps) {
+export function Capabilities() {
   return (
     <section
       id="capabilities"
@@ -81,9 +77,6 @@ export function Capabilities({ onSelectCapability }: CapabilitiesProps) {
                     <div className="mt-auto pt-7">
                       <a
                         href="#contact"
-                        onClick={() =>
-                          onSelectCapability?.(cap.projectTypeOption)
-                        }
                         className="inline-flex items-center gap-2 rounded-full border border-[#F5C156]/40 bg-[#1D1610] px-4 py-2 text-xs font-semibold text-[#F5C156] transition-all duration-200 group-hover:border-[#F5C156] group-hover:bg-[#F5C156] group-hover:text-[#14100C]"
                       >
                         <span>Start a conversation</span>

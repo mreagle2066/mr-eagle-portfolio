@@ -1,11 +1,6 @@
-"use client";
-
-import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, Mail, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Calendar, Mail } from "lucide-react";
 import {
   BRAND,
-  BUDGET_RANGES,
-  PROJECT_TYPES,
   SOCIAL_LINKS,
   type SocialLinkItem,
 } from "@/data/portfolio";
@@ -46,124 +41,71 @@ function SocialIcon({ id }: { id: SocialLinkItem["id"] }) {
   }
 }
 
-interface ContactProps {
-  selectedProjectType?: string;
-}
-
-interface FormState {
-  name: string;
-  email: string;
-  company: string;
-  projectType: string;
-  budgetRange: string;
-  message: string;
-}
-
-const INITIAL_FORM: FormState = {
-  name: "",
-  email: "",
-  company: "",
-  projectType: PROJECT_TYPES[0],
-  budgetRange: BUDGET_RANGES[4],
-  message: "",
-};
-
-export function Contact({ selectedProjectType }: ContactProps) {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (selectedProjectType) {
-      setForm((prev) => ({ ...prev, projectType: selectedProjectType }));
-      setSubmitted(false);
-      setErrorMessage(null);
-    }
-  }, [selectedProjectType]);
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setErrorMessage(null);
-
-    if (
-      !form.name.trim() ||
-      !form.email.trim() ||
-      !form.projectType.trim() ||
-      !form.budgetRange.trim() ||
-      !form.message.trim()
-    ) {
-      setErrorMessage("Please complete all required fields before sending.");
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      const payload = (await response.json().catch(() => null)) as {
-        error?: string;
-      } | null;
-
-      if (!response.ok) {
-        setErrorMessage(
-          payload?.error ||
-            "Something went wrong while sending your message. Please try again."
-        );
-        return;
-      }
-
-      setSubmitted(true);
-      setForm(INITIAL_FORM);
-    } catch {
-      setErrorMessage(
-        "Unable to send your message right now. Please check your connection and try again."
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
+export function Contact() {
   return (
     <section
       id="contact"
       className="border-t border-[#F5C156]/20 bg-gradient-to-br from-[#8F3D0E] via-[#7A330B] to-[#5B2406] py-20 text-[#FFF7EB] sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <Reveal>
-          <div className="grid items-start gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
-            {/* Left column */}
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#14100C] px-3.5 py-1.5 shadow-warm">
+      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+        <Reveal variant="scale">
+          <div className="overflow-hidden rounded-[2rem] border border-[#F5C156]/35 bg-[#14100C] text-[#F3ECE0] shadow-warm-lg">
+            <div className="h-2 w-full bg-gradient-to-r from-[#3B6D7E] via-[#F5C156] to-[#C96524]" />
+
+            <div className="px-6 py-12 text-center sm:px-12 sm:py-16 lg:px-16">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-4 py-1.5 shadow-warm">
                 <span className="h-2 w-2 rounded-full bg-[#F5C156]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F5C156]">
-                  Contact
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#BCE4ED]">
+                  Direct Line · No Long Forms
                 </span>
               </div>
-              <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#FFF7EB] sm:text-4xl lg:text-[3rem]">
-                Have a product worth{" "}
-                <span className="italic text-[#F5C156]">believing in</span>?
+
+              <h2 className="mx-auto mt-6 max-w-3xl font-serif text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.35rem]">
+                The next big Web3 project{" "}
+                <span className="italic text-[#F5C156]">could be yours</span>.
               </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-[#FFF7EB]/88">
-                Tell me what you are building, where the story is stuck, and
-                what moving forward would look like.
+
+              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#C8BBA8] sm:text-lg">
+                Let&apos;s sharpen your positioning, build real community
+                momentum, and put your product in the spotlight. Ready to begin?
               </p>
 
-              <div className="mt-9 space-y-5 border-t border-[#FFF7EB]/20 pt-8">
+              {/* High-intent direct Telegram & Calendly CTAs */}
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+                <a
+                  href={BRAND.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 rounded-full bg-[#F5C156] px-8 py-4 text-base font-semibold text-[#14100C] shadow-warm-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
+                >
+                  <span>Book a Call on Telegram</span>
+                  <SocialIcon id="telegram" />
+                </a>
+
+                <a
+                  href={BRAND.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#5CC0D4]/40 bg-[#17323D] px-7 py-4 text-sm font-semibold text-[#BCE4ED] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C156] hover:text-[#F5C156]"
+                >
+                  <Calendar className="h-4 w-4" />
+                  <span>Schedule via Calendly</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+
+              {/* Direct email & social links */}
+              <div className="mt-11 flex flex-col items-center justify-between gap-5 border-t border-[#F3ECE0]/12 pt-8 sm:flex-row">
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="group inline-flex items-center gap-3 rounded-full border border-[#F5C156]/30 bg-[#14100C] px-5 py-2.5 text-sm font-medium text-[#F3ECE0] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C156] hover:text-[#F5C156]"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-[#F5C156]/25 bg-[#1D1610] px-5 py-2.5 text-sm font-medium text-[#F3ECE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C156] hover:text-[#F5C156]"
                 >
                   <Mail className="h-4 w-4 text-[#F5C156]" />
                   <span>{BRAND.email}</span>
                   <ArrowUpRight className="h-4 w-4 text-[#C8BBA8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5C156]" />
                 </a>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-3">
                   {SOCIAL_LINKS.map((item) => (
                     <a
                       key={item.id}
@@ -172,197 +114,12 @@ export function Contact({ selectedProjectType }: ContactProps) {
                       rel="noopener noreferrer"
                       aria-label={item.label}
                       title={item.label}
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#F5C156]/25 bg-[#14100C] text-[#F3ECE0]/90 shadow-warm transition-all duration-200 hover:-translate-y-0.5 ${item.hoverColorClass}`}
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#F5C156]/25 bg-[#1D1610] text-[#F3ECE0]/90 shadow-warm transition-all duration-200 hover:-translate-y-0.5 ${item.hoverColorClass}`}
                     >
                       <SocialIcon id={item.id} />
                     </a>
                   ))}
                 </div>
-              </div>
-            </div>
-
-            {/* Right column: Inquiry form */}
-            <div className="overflow-hidden rounded-3xl border border-[#F5C156]/30 bg-[#14100C] shadow-warm-lg">
-              <div className="h-1.5 w-full bg-[#3B6D7E]" />
-              <div className="p-6 sm:p-8">
-                {submitted ? (
-                  <div className="py-8 text-left">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#17323D] text-[#BCE4ED]">
-                      <CheckCircle2 className="h-6 w-6" />
-                    </div>
-                    <h3 className="mt-5 font-serif text-3xl font-medium text-[#F3ECE0]">
-                      Message received.
-                    </h3>
-                    <p className="mt-3 max-w-md text-sm leading-relaxed text-[#C8BBA8]">
-                      Thank you for reaching out. Your brief has been saved and
-                      will be reviewed carefully so we can follow up with the
-                      next practical step.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setSubmitted(false)}
-                      className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3 text-sm font-semibold text-[#14100C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
-                    >
-                      <RotateCcw className="h-4 w-4" />
-                      Send another message
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="contact-name"
-                          className="block text-xs font-medium uppercase tracking-[0.12em] text-[#C8BBA8]"
-                        >
-                          Name *
-                        </label>
-                        <input
-                          id="contact-name"
-                          name="name"
-                          type="text"
-                          required
-                          value={form.name}
-                          onChange={(e) =>
-                            setForm({ ...form, name: e.target.value })
-                          }
-                          placeholder="Your name"
-                          className="mt-2 w-full rounded-xl border border-[#F3ECE0]/14 bg-[#1D1610] px-4 py-3 text-sm text-[#F3ECE0] placeholder:text-[#A39482]/65 focus:border-[#F5C156] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="contact-email"
-                          className="block text-xs font-medium uppercase tracking-[0.12em] text-[#C8BBA8]"
-                        >
-                          Email *
-                        </label>
-                        <input
-                          id="contact-email"
-                          name="email"
-                          type="email"
-                          required
-                          value={form.email}
-                          onChange={(e) =>
-                            setForm({ ...form, email: e.target.value })
-                          }
-                          placeholder="you@project.xyz"
-                          className="mt-2 w-full rounded-xl border border-[#F3ECE0]/14 bg-[#1D1610] px-4 py-3 text-sm text-[#F3ECE0] placeholder:text-[#A39482]/65 focus:border-[#F5C156] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-company"
-                        className="block text-xs font-medium uppercase tracking-[0.12em] text-[#C8BBA8]"
-                      >
-                        Company / project
-                      </label>
-                      <input
-                        id="contact-company"
-                        name="company"
-                        type="text"
-                        value={form.company}
-                        onChange={(e) =>
-                          setForm({ ...form, company: e.target.value })
-                        }
-                        placeholder="Protocol, studio, or team name"
-                        className="mt-2 w-full rounded-xl border border-[#F3ECE0]/14 bg-[#1D1610] px-4 py-3 text-sm text-[#F3ECE0] placeholder:text-[#A39482]/65 focus:border-[#F5C156] focus:outline-none"
-                      />
-                    </div>
-
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="contact-project-type"
-                          className="block text-xs font-medium uppercase tracking-[0.12em] text-[#C8BBA8]"
-                        >
-                          What do you need? *
-                        </label>
-                        <select
-                          id="contact-project-type"
-                          name="projectType"
-                          value={form.projectType}
-                          onChange={(e) =>
-                            setForm({ ...form, projectType: e.target.value })
-                          }
-                          className="mt-2 w-full rounded-xl border border-[#F3ECE0]/14 bg-[#1D1610] px-4 py-3 text-sm text-[#F3ECE0] focus:border-[#F5C156] focus:outline-none"
-                        >
-                          {PROJECT_TYPES.map((option) => (
-                            <option key={option} value={option}>
-                              {option}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="contact-budget"
-                          className="block text-xs font-medium uppercase tracking-[0.12em] text-[#C8BBA8]"
-                        >
-                          Budget range *
-                        </label>
-                        <select
-                          id="contact-budget"
-                          name="budgetRange"
-                          value={form.budgetRange}
-                          onChange={(e) =>
-                            setForm({ ...form, budgetRange: e.target.value })
-                          }
-                          className="mt-2 w-full rounded-xl border border-[#F3ECE0]/14 bg-[#1D1610] px-4 py-3 text-sm text-[#F3ECE0] focus:border-[#F5C156] focus:outline-none"
-                        >
-                          {BUDGET_RANGES.map((option) => (
-                            <option key={option} value={option}>
-                              {option}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-message"
-                        className="block text-xs font-medium uppercase tracking-[0.12em] text-[#C8BBA8]"
-                      >
-                        Project details *
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        name="message"
-                        required
-                        rows={4}
-                        value={form.message}
-                        onChange={(e) =>
-                          setForm({ ...form, message: e.target.value })
-                        }
-                        placeholder="What are you building, what stage are you at, and what would success look like?"
-                        className="mt-2 w-full rounded-xl border border-[#F3ECE0]/14 bg-[#1D1610] px-4 py-3 text-sm text-[#F3ECE0] placeholder:text-[#A39482]/65 focus:border-[#F5C156] focus:outline-none"
-                      />
-                    </div>
-
-                    {errorMessage && (
-                      <div
-                        role="alert"
-                        className="rounded-xl border border-[#C96524]/70 bg-[#8F3D0E]/25 px-4 py-3 text-sm text-[#F5C156]"
-                      >
-                        {errorMessage}
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB] disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {submitting ? "Sending brief…" : "Send message"}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </button>
-                  </form>
-                )}
               </div>
             </div>
           </div>
