@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { IDENTITY_SLIDES, MARQUEE_TEAMS } from "@/data/portfolio";
+import { SectionLink } from "./SectionLink";
 
 interface HeroProps {
   activeIdentity: number;
@@ -88,20 +89,20 @@ export function Hero({
             </h1>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#contact"
+              <SectionLink
+                sectionId="contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
               >
                 Work with me
                 <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#work"
+              </SectionLink>
+              <SectionLink
+                sectionId="work"
                 className="inline-flex items-center gap-2 rounded-full border border-[#F3ECE0]/22 bg-[#241C15] px-6 py-3.5 text-sm font-medium text-[#F3ECE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5CC0D4] hover:bg-[#17323D]"
               >
                 Explore my work
                 <ArrowDownRight className="h-4 w-4 text-[#F5C156]" />
-              </a>
+              </SectionLink>
             </div>
           </div>
 

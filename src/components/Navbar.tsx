@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BRAND, IDENTITY_SLIDES } from "@/data/portfolio";
+import { SectionLink } from "./SectionLink";
 
 const NAV_LINKS = [
-  { label: "Work", href: "#work" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "About", href: "#about" },
-  { label: "Proof of Work", href: "#proof-of-work" },
+  { label: "Work", sectionId: "work" },
+  { label: "Capabilities", sectionId: "capabilities" },
+  { label: "About", sectionId: "about" },
+  { label: "Proof of Work", sectionId: "proof-of-work" },
 ];
 
 interface NavbarProps {
@@ -35,7 +36,7 @@ export function Navbar({ activeIdentity }: NavbarProps) {
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 180) {
-          current = `#${id}`;
+          current = id;
         }
       }
       setActiveSection(current);
@@ -60,8 +61,8 @@ export function Navbar({ activeIdentity }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6 sm:px-8">
-        <a
-          href="#top"
+        <SectionLink
+          sectionId="top"
           className="group flex items-center gap-3 focus:outline-none"
           aria-label="Mr Eagle / Henry Raymond home"
         >
@@ -94,18 +95,18 @@ export function Navbar({ activeIdentity }: NavbarProps) {
               </span>
             </div>
           </div>
-        </a>
+        </SectionLink>
 
         <nav
           className="hidden items-center gap-5 md:flex lg:gap-8"
           aria-label="Primary"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.href;
+            const isActive = activeSection === link.sectionId;
             return (
-              <a
-                key={link.href}
-                href={link.href}
+              <SectionLink
+                key={link.sectionId}
+                sectionId={link.sectionId}
                 className={`relative whitespace-nowrap py-1 text-sm font-medium transition-colors duration-200 ${
                   isActive
                     ? "text-[#F3ECE0]"
@@ -119,7 +120,7 @@ export function Navbar({ activeIdentity }: NavbarProps) {
                     isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
                   }`}
                 />
-              </a>
+              </SectionLink>
             );
           })}
         </nav>
@@ -155,14 +156,14 @@ export function Navbar({ activeIdentity }: NavbarProps) {
         <div className="border-t border-[#F3ECE0]/12 bg-[#1D1610] px-6 py-5 shadow-warm md:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile">
             {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <SectionLink
+                key={link.sectionId}
+                sectionId={link.sectionId}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-xl px-3 py-2.5 text-base font-medium text-[#F3ECE0] transition-colors hover:bg-[#2A2018]"
               >
                 {link.label}
-              </a>
+              </SectionLink>
             ))}
             <a
               href={BRAND.calendlyUrl}

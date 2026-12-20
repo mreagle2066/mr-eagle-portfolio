@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { HERO_STATS } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import { SectionLink } from "./SectionLink";
 
 export function HighlightStats() {
   return (
@@ -24,13 +25,13 @@ export function HighlightStats() {
               </h2>
             </div>
 
-            <a
-              href="#contact"
+            <SectionLink
+              sectionId="contact"
               className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full bg-[#F5C156] px-7 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7EB] md:self-auto"
             >
               Start Your Campaign
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </SectionLink>
           </div>
         </Reveal>
 

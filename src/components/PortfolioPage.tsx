@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { IDENTITY_SLIDES } from "@/data/portfolio";
+import { scrollToSection } from "./SectionLink";
 import { ScrollProgress } from "./ScrollProgress";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
@@ -17,6 +18,11 @@ import { Footer } from "./Footer";
 export function PortfolioPage() {
   const [activeIdentity, setActiveIdentity] = useState(0);
   const [identityPaused, setIdentityPaused] = useState(false);
+
+  useEffect(() => {
+    if (!window.location.hash) return;
+    scrollToSection(window.location.hash.slice(1));
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(

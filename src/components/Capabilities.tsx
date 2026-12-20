@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { CAPABILITIES, type CapabilityItem } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import { SectionLink } from "./SectionLink";
 
 const ICON_MAP: Record<CapabilityItem["iconName"], LucideIcon> = {
   Compass,
@@ -75,13 +76,13 @@ export function Capabilities() {
                     </p>
 
                     <div className="mt-auto pt-7">
-                      <a
-                        href="#contact"
+                      <SectionLink
+                        sectionId="contact"
                         className="inline-flex items-center gap-2 rounded-full border border-[#F5C156]/40 bg-[#1D1610] px-4 py-2 text-xs font-semibold text-[#F5C156] transition-all duration-200 group-hover:border-[#F5C156] group-hover:bg-[#F5C156] group-hover:text-[#14100C]"
                       >
                         <span>Start a conversation</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </a>
+                      </SectionLink>
                     </div>
                   </div>
                 </div>
