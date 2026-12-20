@@ -1,33 +1,61 @@
 "use client";
 
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
+import { sectionPath, type ScrollTarget } from "@/lib/sections";
 
 interface SectionLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  sectionId: string;
+  sectionId: ScrollTarget;
+}
+
+interface ScrollOptions {
+  updateHistory?: boolean;
+  replace?: boolean;
+  behavior?: ScrollBehavior;
 }
 
 /**
- * Smoothly scrolls to a page section while keeping the browser URL free of `#` hash fragments.
+ * Smoothly scrolls to a portfolio section and optionally updates the URL to a clean path (`/work`, `/capabilities`, etc.).
  */
-export function scrollToSection(sectionId: string): void {
-  const cleanUrl = `${window.location.pathname}${window.location.search}`;
-  if (window.location.hash) {
-    window.history.replaceState(null, "", cleanUrl);
+export function scrollToSection(
+  sectionId: ScrollTarget,
+  { updateHistory = false, replace = false, behavior = "smooth" }: ScrollOptions = {}
+): void {
+  const targetPath = sectionPath(sectionId);
+  if (
+    updateHistory &&
+    (window.location.pathname !== targetPath || window.location.hash)
+  ) {
+    const nextUrl = `${targetPath}${window.location.search}`;
+    if (replace) {
+      window.history.replaceState({ sectionId }, "", nextUrl);
+    } else {
+      window.history.pushState({ sectionId }, "", nextUrl);
+    }
   }
 
   if (sectionId === "top") {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior });
     return;
   }
 
   const target = document.getElementById(sectionId);
   if (target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.scrollIntoView({ behavior, block: "start" });
   }
 }
 
+function isPlainLeftClick(event: MouseEvent<HTMLAnchorElement>): boolean {
+  return (
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  );
+}
+
 /**
- * In-page navigation anchor that scrolls without mutating the address bar hash.
+ * Section link rendering clean `/section` URLs with smooth in-page scrolling and URL updates.
  */
 export function SectionLink({
   sectionId,
@@ -37,13 +65,15 @@ export function SectionLink({
   ...props
 }: SectionLinkProps) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    scrollToSection(sectionId);
+    if (isPlainLeftClick(event)) {
+      event.preventDefault();
+      scrollToSection(sectionId, { updateHistory: true });
+    }
     onClick?.(event);
   };
 
   return (
-    <a href={href ?? `#${sectionId}`} onClick={handleClick} {...props}>
+    <a href={href ?? sectionPath(sectionId)} onClick={handleClick} {...props}>
       {children}
     </a>
   );

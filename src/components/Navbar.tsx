@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BRAND, IDENTITY_SLIDES } from "@/data/portfolio";
+import type { ScrollTarget } from "@/lib/sections";
 import { SectionLink } from "./SectionLink";
 
-const NAV_LINKS = [
+const NAV_LINKS: ReadonlyArray<{ label: string; sectionId: ScrollTarget }> = [
   { label: "Work", sectionId: "work" },
   { label: "Capabilities", sectionId: "capabilities" },
   { label: "About", sectionId: "about" },

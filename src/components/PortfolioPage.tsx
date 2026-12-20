@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { IDENTITY_SLIDES } from "@/data/portfolio";
+import { isSectionRoute, type SectionRoute } from "@/lib/sections";
 import { scrollToSection } from "./SectionLink";
 import { ScrollProgress } from "./ScrollProgress";
 import { Navbar } from "./Navbar";
@@ -15,14 +16,43 @@ import { ProofOfWork } from "./ProofOfWork";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 
-export function PortfolioPage() {
+interface PortfolioPageProps {
+  initialSection?: SectionRoute;
+}
+
+export function PortfolioPage({ initialSection }: PortfolioPageProps) {
   const [activeIdentity, setActiveIdentity] = useState(0);
   const [identityPaused, setIdentityPaused] = useState(false);
 
   useEffect(() => {
-    if (!window.location.hash) return;
-    scrollToSection(window.location.hash.slice(1));
-  }, []);
+    const syncToCurrentUrl = (behavior: ScrollBehavior) => {
+      const slug = window.location.pathname.replace(/^\/+|\/+$/g, "");
+      if (!slug) {
+        scrollToSection("top", { behavior });
+        return;
+      }
+      if (isSectionRoute(slug)) {
+        scrollToSection(slug, { behavior });
+      }
+    };
+
+    if (initialSection) {
+      scrollToSection(initialSection, { behavior: "smooth" });
+    } else if (window.location.hash) {
+      const hashTarget = window.location.hash.slice(1);
+      if (isSectionRoute(hashTarget) || hashTarget === "top") {
+        scrollToSection(hashTarget, {
+          updateHistory: true,
+          replace: true,
+          behavior: "smooth",
+        });
+      }
+    }
+
+    const onPopState = () => syncToCurrentUrl("smooth");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [initialSection]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
