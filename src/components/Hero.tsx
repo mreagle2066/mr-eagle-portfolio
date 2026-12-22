@@ -130,22 +130,22 @@ export function Hero({
             onMouseEnter={() => onPauseChange(true)}
             onMouseLeave={() => onPauseChange(false)}
           >
-            {/* Top availability badge with live pulse */}
-            <div
-              style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
-              className="relative z-20 mb-3 inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-4 py-1.5 shadow-warm will-change-transform sm:absolute sm:-top-4 sm:left-6 sm:mb-0"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
-              </span>
-              <span className="text-xs font-medium text-[#F3ECE0]">
-                Available for the right build
-              </span>
-            </div>
+            {/* Tight wrapper so orbital arcs, offset brown frame & badges hug ONLY the square portrait */}
+            <div className="relative my-5 sm:my-0">
+              {/* Top availability badge with live pulse anchored to portrait edge */}
+              <div
+                style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
+                className="absolute -top-3.5 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-3.5 py-1.5 shadow-warm will-change-transform sm:-top-4 sm:left-6 sm:px-4"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+                </span>
+                <span className="text-xs font-medium text-[#F3ECE0]">
+                  Available for the right build
+                </span>
+              </div>
 
-            {/* Tight wrapper so orbital arcs & offset brown frame hug ONLY the square portrait */}
-            <div className="relative">
               {/* Subtle animated SVG orbital arc halo behind portrait */}
               <svg
                 aria-hidden="true"
@@ -236,7 +236,7 @@ export function Hero({
                 </div>
 
                 {/* Subtle editorial gradient overlay */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#110D0A]/92 via-[#110D0A]/45 to-transparent p-6 pt-16 sm:p-7">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#110D0A]/92 via-[#110D0A]/45 to-transparent p-6 pb-8 pt-16 sm:p-7">
                   <p className="font-serif text-xl font-medium italic text-[#F3ECE0] sm:text-2xl">
                     Believe actions.
                   </p>
@@ -245,14 +245,16 @@ export function Hero({
                   </p>
                 </div>
               </div>
-            </div>
-
-            {/* Lower badge */}
-            <div className="relative z-20 mt-5 inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#241C15] px-4 py-2 shadow-warm sm:absolute sm:-bottom-4 sm:right-6 sm:mt-0">
-              <span className="h-2 w-2 rounded-full bg-[#C96524]" />
-              <span className="text-xs font-semibold tracking-wide text-[#F3ECE0]">
-                Position · Build · Grow
-              </span>
+              {/* Lower badge anchored to bottom-right of portrait frame on mobile & desktop */}
+              <div
+                style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
+                className="absolute -bottom-3.5 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#241C15] px-3.5 py-1.5 shadow-warm will-change-transform sm:-bottom-4 sm:right-6 sm:px-4 sm:py-2"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#C96524]" />
+                <span className="text-xs font-semibold tracking-wide text-[#F3ECE0]">
+                  Position · Build · Grow
+                </span>
+              </div>
             </div>
           </div>
         </div>
