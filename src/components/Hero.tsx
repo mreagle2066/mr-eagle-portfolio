@@ -27,16 +27,23 @@ export function Hero({
     let rafId = 0;
     const updateScroll = () => {
       rafId = 0;
+      if (window.innerWidth < 768) {
+        setScrollY(0);
+        return;
+      }
       setScrollY(Math.min(window.scrollY, 500));
     };
 
-    const onScroll = () => {
+    const onScrollOrResize = () => {
       if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    updateScroll();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
