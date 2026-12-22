@@ -63,7 +63,7 @@ export function HighlightStats() {
   return (
     <section
       aria-label="Track record and focus"
-      className="relative overflow-hidden border-y border-[#F5C156]/25 bg-gradient-to-br from-[#8F3D0E] via-[#7A330B] to-[#5B2406] py-16 text-[#FFF7EB] sm:py-20"
+      className="relative overflow-hidden border-y border-[#F5C156]/25 bg-gradient-to-br from-[#8F3D0E] via-[#7A330B] to-[#5B2406] py-12 text-[#FFF7EB] sm:py-20"
     >
       <div aria-hidden="true" className="grain-layer" />
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">

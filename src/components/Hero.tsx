@@ -123,50 +123,6 @@ export function Hero({
             onMouseEnter={() => onPauseChange(true)}
             onMouseLeave={() => onPauseChange(false)}
           >
-            {/* Subtle animated SVG orbital arc halo behind portrait */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 500 500"
-              fill="none"
-              className="animate-orbit-tilt pointer-events-none absolute -inset-8 z-0 h-[calc(100%+4rem)] w-[calc(100%+4rem)] opacity-65"
-            >
-              <ellipse
-                cx="250"
-                cy="250"
-                rx="236"
-                ry="168"
-                stroke="rgba(245, 193, 86, 0.22)"
-                strokeWidth="1"
-              />
-              <ellipse
-                cx="250"
-                cy="250"
-                rx="236"
-                ry="168"
-                stroke="#F5C156"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                className="animate-orbit-streak"
-              />
-              <ellipse
-                cx="250"
-                cy="250"
-                rx="202"
-                ry="236"
-                stroke="rgba(92, 192, 212, 0.16)"
-                strokeWidth="1"
-              />
-            </svg>
-
-            {/* Burnt sienna & golden amber offset frame with subtle parallax */}
-            <div
-              aria-hidden="true"
-              style={{
-                transform: `translate3d(0, ${backdropShift}px, 0)`,
-              }}
-              className="pointer-events-none absolute -bottom-3.5 -right-3.5 left-3.5 top-3.5 rounded-[2rem] border border-[#F5C156]/35 bg-gradient-to-br from-[#B55014] to-[#7A350B] will-change-transform sm:-bottom-5 sm:-right-5 sm:left-5 sm:top-5"
-            />
-
             {/* Top availability badge with live pulse */}
             <div
               style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
@@ -181,64 +137,111 @@ export function Hero({
               </span>
             </div>
 
-            {/* Main rounded square rotating showcase */}
-            <div
-              style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
-              className="relative z-10 aspect-square overflow-hidden rounded-[2rem] border border-[#F5C156]/35 bg-[#110D0A] shadow-warm-lg will-change-transform"
-            >
-              {IDENTITY_SLIDES.map((slide, index) => {
-                const isActive = index === activeIdentity;
-                return (
-                  <img
-                    key={slide.src}
-                    src={slide.src}
-                    alt={slide.alt}
-                    aria-hidden={!isActive}
-                    className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-700 ease-in-out ${
-                      isActive
-                        ? "opacity-100 scale-100"
-                        : "pointer-events-none opacity-0 scale-[1.03]"
-                    }`}
-                  />
-                );
-              })}
+            {/* Tight wrapper so orbital arcs & offset brown frame hug ONLY the square portrait */}
+            <div className="relative">
+              {/* Subtle animated SVG orbital arc halo behind portrait */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 500 500"
+                fill="none"
+                className="animate-orbit-tilt pointer-events-none absolute -inset-6 z-0 h-[calc(100%+3rem)] w-[calc(100%+3rem)] opacity-65 sm:-inset-8 sm:h-[calc(100%+4rem)] sm:w-[calc(100%+4rem)]"
+              >
+                <ellipse
+                  cx="250"
+                  cy="250"
+                  rx="236"
+                  ry="168"
+                  stroke="rgba(245, 193, 86, 0.22)"
+                  strokeWidth="1"
+                />
+                <ellipse
+                  cx="250"
+                  cy="250"
+                  rx="236"
+                  ry="168"
+                  stroke="#F5C156"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  className="animate-orbit-streak"
+                />
+                <ellipse
+                  cx="250"
+                  cy="250"
+                  rx="202"
+                  ry="236"
+                  stroke="rgba(92, 192, 212, 0.16)"
+                  strokeWidth="1"
+                />
+              </svg>
 
-              {/* Top-right identity switcher pill */}
-              <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-[#F3ECE0]/20 bg-[#14100C]/80 p-1 backdrop-blur-sm">
+              {/* Burnt sienna & golden amber offset frame tightly sized to portrait */}
+              <div
+                aria-hidden="true"
+                style={{
+                  transform: `translate3d(0, ${backdropShift}px, 0)`,
+                }}
+                className="pointer-events-none absolute -bottom-2.5 -right-2.5 left-2.5 top-2.5 rounded-[2rem] border border-[#F5C156]/35 bg-gradient-to-br from-[#B55014] to-[#7A350B] will-change-transform sm:-bottom-5 sm:-right-5 sm:left-5 sm:top-5"
+              />
+
+              {/* Main rounded square rotating showcase */}
+              <div
+                style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
+                className="relative z-10 aspect-square overflow-hidden rounded-[2rem] border border-[#F5C156]/35 bg-[#110D0A] shadow-warm-lg will-change-transform"
+              >
                 {IDENTITY_SLIDES.map((slide, index) => {
                   const isActive = index === activeIdentity;
                   return (
-                    <button
-                      key={slide.name}
-                      type="button"
-                      onClick={() => onSelectIdentity(index)}
-                      aria-label={`Show ${slide.name}`}
-                      aria-pressed={isActive}
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 ${
+                    <img
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.alt}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-700 ease-in-out ${
                         isActive
-                          ? "bg-[#F5C156] text-[#14100C]"
-                          : "text-[#F3ECE0]/80 hover:text-[#F3ECE0]"
+                          ? "opacity-100 scale-100"
+                          : "pointer-events-none opacity-0 scale-[1.03]"
                       }`}
-                    >
-                      {slide.name}
-                    </button>
+                    />
                   );
                 })}
-              </div>
 
-              {/* Subtle editorial gradient overlay */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#110D0A]/92 via-[#110D0A]/45 to-transparent p-6 pt-16 sm:p-7">
-                <p className="font-serif text-xl font-medium italic text-[#F3ECE0] sm:text-2xl">
-                  Believe actions.
-                </p>
-                <p className="mt-1 text-xs font-medium tracking-wide text-[#C8BBA8] sm:text-sm">
-                  Positioning ideas into momentum.
-                </p>
+                {/* Top-right identity switcher pill */}
+                <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-[#F3ECE0]/20 bg-[#14100C]/80 p-1 backdrop-blur-sm">
+                  {IDENTITY_SLIDES.map((slide, index) => {
+                    const isActive = index === activeIdentity;
+                    return (
+                      <button
+                        key={slide.name}
+                        type="button"
+                        onClick={() => onSelectIdentity(index)}
+                        aria-label={`Show ${slide.name}`}
+                        aria-pressed={isActive}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 ${
+                          isActive
+                            ? "bg-[#F5C156] text-[#14100C]"
+                            : "text-[#F3ECE0]/80 hover:text-[#F3ECE0]"
+                        }`}
+                      >
+                        {slide.name}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Subtle editorial gradient overlay */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#110D0A]/92 via-[#110D0A]/45 to-transparent p-6 pt-16 sm:p-7">
+                  <p className="font-serif text-xl font-medium italic text-[#F3ECE0] sm:text-2xl">
+                    Believe actions.
+                  </p>
+                  <p className="mt-1 text-xs font-medium tracking-wide text-[#C8BBA8] sm:text-sm">
+                    Positioning ideas into momentum.
+                  </p>
+                </div>
               </div>
             </div>
 
             {/* Lower badge */}
-            <div className="relative z-20 mt-3 inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#241C15] px-4 py-2 shadow-warm sm:absolute sm:-bottom-4 sm:right-6 sm:mt-0">
+            <div className="relative z-20 mt-5 inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#241C15] px-4 py-2 shadow-warm sm:absolute sm:-bottom-4 sm:right-6 sm:mt-0">
               <span className="h-2 w-2 rounded-full bg-[#C96524]" />
               <span className="text-xs font-semibold tracking-wide text-[#F3ECE0]">
                 Position · Build · Grow
@@ -249,7 +252,7 @@ export function Hero({
       </div>
 
       {/* Horizontal scrolling brand strip */}
-      <div className="relative mt-16 overflow-hidden border-y border-[#F5C156]/30 bg-gradient-to-r from-[#17323D] via-[#1E4352] to-[#17323D] py-5 shadow-warm sm:mt-20">
+      <div className="relative mt-10 overflow-hidden border-y border-[#F5C156]/30 bg-gradient-to-r from-[#17323D] via-[#1E4352] to-[#17323D] py-5 shadow-warm sm:mt-20">
         <div aria-hidden="true" className="grain-layer" />
         <div
           aria-hidden="true"

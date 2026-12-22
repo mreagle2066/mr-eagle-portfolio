@@ -41,7 +41,7 @@ export function Reveal({
 
     const revealIfInOrAboveViewport = () => {
       const rect = node.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.92) {
+      if (rect.top <= window.innerHeight + 60) {
         setVisible(true);
         return true;
       }
@@ -54,13 +54,13 @@ export function Reveal({
       ([entry]) => {
         if (
           entry.isIntersecting ||
-          entry.boundingClientRect.top <= window.innerHeight * 0.92
+          entry.boundingClientRect.top <= window.innerHeight + 60
         ) {
           setVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
 
     const onScrollOrHash = () => {
