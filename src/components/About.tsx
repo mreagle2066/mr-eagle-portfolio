@@ -10,14 +10,14 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-y border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
+      className="relative overflow-x-clip border-y border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
     >
       <div aria-hidden="true" className="grain-layer" />
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
-        <Reveal>
-          <div className="grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-            {/* Left side: Henry Raymond identity card with rotating border sheen */}
-            <div className="lg:sticky lg:top-28">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+          {/* Left side: Henry Raymond sticky identity card */}
+          <div className="lg:sticky lg:top-28">
+            <Reveal variant="left">
               <div className="card-surface border-trace overflow-hidden rounded-3xl border border-[#F5C156]/30 p-6 sm:p-7">
                 <div className="flex items-center gap-4">
                   <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#F5C156]/75 bg-[#1D1610]">
@@ -54,9 +54,11 @@ export function About() {
                   </span>
                 </div>
               </div>
-            </div>
+            </Reveal>
+          </div>
 
-            {/* Right side: Editorial story + 4 focus points */}
+          {/* Right side: Editorial story + 4 focus points */}
+          <Reveal delayMs={70}>
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#14100C] px-3.5 py-1.5 shadow-warm">
                 <span className="h-2 w-2 rounded-full bg-[#F5C156]" />
@@ -103,8 +105,8 @@ export function About() {
                 </ul>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         {/* Three Ethos Pillars in hairline 1px matrix */}
         <Reveal delayMs={120} variant="scale">
