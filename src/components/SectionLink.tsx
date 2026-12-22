@@ -65,11 +65,14 @@ export function SectionLink({
   ...props
 }: SectionLinkProps) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
     if (isPlainLeftClick(event)) {
       event.preventDefault();
-      scrollToSection(sectionId, { updateHistory: true });
+      // Wait one frame so state updates (like closing the mobile menu) settle layout before scrolling.
+      window.requestAnimationFrame(() => {
+        scrollToSection(sectionId, { updateHistory: true });
+      });
     }
-    onClick?.(event);
   };
 
   return (
