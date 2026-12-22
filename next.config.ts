@@ -10,12 +10,19 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    return LEGACY_VERCEL_HOSTS.map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host }],
-      destination: "https://www.mreagle.xyz/:path*",
-      permanent: true,
-    }));
+    return [
+      {
+        source: "/capabilities",
+        destination: "/services",
+        permanent: true,
+      },
+      ...LEGACY_VERCEL_HOSTS.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://www.mreagle.xyz/:path*",
+        permanent: true,
+      })),
+    ];
   },
 };
 

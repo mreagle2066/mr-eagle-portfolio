@@ -80,7 +80,7 @@ const CAPABILITY_LIGHTING: CardLightConfig[] = [
 export function Capabilities() {
   return (
     <section
-      id="capabilities"
+      id="services"
       className="relative overflow-hidden border-t border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
     >
       <div aria-hidden="true" className="grain-layer" />
@@ -91,7 +91,7 @@ export function Capabilities() {
               <div className="inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#14100C] px-3.5 py-1.5 shadow-warm">
                 <span className="h-2 w-2 rounded-full bg-[#F5C156]" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F5C156]">
-                  Capabilities
+                  Services
                 </span>
               </div>
               <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-[#F3ECE0] sm:text-4xl lg:text-[2.75rem]">

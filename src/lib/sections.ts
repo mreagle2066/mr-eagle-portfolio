@@ -1,6 +1,6 @@
 export const SECTION_ROUTES = [
   "work",
-  "capabilities",
+  "services",
   "about",
   "proof-of-work",
   "contact",

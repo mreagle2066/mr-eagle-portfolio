@@ -8,9 +8,10 @@ import { SectionLink } from "./SectionLink";
 
 const NAV_LINKS: ReadonlyArray<{ label: string; sectionId: ScrollTarget }> = [
   { label: "Work", sectionId: "work" },
-  { label: "Capabilities", sectionId: "capabilities" },
+  { label: "Services", sectionId: "services" },
   { label: "About", sectionId: "about" },
   { label: "Proof of Work", sectionId: "proof-of-work" },
+  { label: "Contact", sectionId: "contact" },
 ];
 
 interface NavbarProps {
@@ -26,7 +27,7 @@ export function Navbar({ activeIdentity }: NavbarProps) {
     const sectionIds = [
       "about",
       "work",
-      "capabilities",
+      "services",
       "proof-of-work",
       "contact",
     ];
@@ -99,7 +100,7 @@ export function Navbar({ activeIdentity }: NavbarProps) {
         </SectionLink>
 
         <nav
-          className="hidden items-center gap-5 md:flex lg:gap-8"
+          className="hidden items-center gap-4 md:flex lg:gap-6 xl:gap-7"
           aria-label="Primary"
         >
           {NAV_LINKS.map((link) => {
