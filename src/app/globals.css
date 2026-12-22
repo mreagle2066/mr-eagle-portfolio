@@ -5,6 +5,12 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
+@property --trace-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 :root {
   /* Eagle Mascot Palette — Deep Umber, Warm Chestnut, Hoodie Teal, Burnt Scarf & Golden Beak */
   --bg-page: #16110D;
@@ -33,6 +39,8 @@
   --border-subtle: rgba(243, 236, 224, 0.12);
   --border-amber: rgba(245, 193, 86, 0.28);
   --border-teal: rgba(92, 192, 212, 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -68,13 +76,258 @@
 }
 
 .shadow-warm {
-  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.48),
+  box-shadow:
+    inset 0 1px 0 rgba(245, 193, 86, 0.12),
+    0 14px 34px -12px rgba(0, 0, 0, 0.48),
     0 4px 12px -4px rgba(17, 13, 10, 0.35);
 }
 
 .shadow-warm-lg {
-  box-shadow: 0 24px 52px -16px rgba(0, 0, 0, 0.62),
-    0 8px 22px -6px rgba(201, 101, 36, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 193, 86, 0.16),
+    0 24px 52px -16px rgba(0, 0, 0, 0.65),
+    0 8px 24px -6px rgba(201, 101, 36, 0.16);
+}
+
+/* Tactile card surface with specular highlight & corner light */
+.card-surface {
+  background:
+    radial-gradient(62% 52% at 92% 6%, rgba(245, 193, 86, 0.08), transparent 68%),
+    radial-gradient(50% 45% at 6% 96%, rgba(92, 192, 212, 0.07), transparent 70%),
+    linear-gradient(160deg, #1E1712 0%, #14100C 82%);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 193, 86, 0.16),
+    0 22px 48px -18px rgba(0, 0, 0, 0.68);
+}
+
+.choice-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(58% 50% at 86% 24%, rgba(245, 193, 86, 0.11), transparent 70%),
+    radial-gradient(75% 65% at 100% 100%, rgba(92, 192, 212, 0.08), transparent 72%),
+    linear-gradient(160deg, #1F1812 0%, #14100C 85%);
+  border: 1px solid rgba(245, 193, 86, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 193, 86, 0.18),
+    inset 0 0 36px -18px rgba(245, 193, 86, 0.12),
+    0 22px 48px -18px rgba(0, 0, 0, 0.62);
+  transition:
+    transform 380ms var(--ease-out),
+    border-color 320ms var(--ease-out),
+    box-shadow 380ms var(--ease-out);
+}
+
+.choice-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 193, 86, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 193, 86, 0.28),
+    inset 0 0 48px -16px rgba(245, 193, 86, 0.2),
+    0 28px 56px -16px rgba(0, 0, 0, 0.72);
+}
+
+/* Capability card with alternating corner glow & orbital arc */
+.capability-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    rgba(28, 59, 72, 0.56) 0%,
+    #11242D 54%,
+    #14100C 100%
+  );
+  border: 1px solid rgba(245, 193, 86, var(--edge, 0.24));
+  box-shadow:
+    inset 0 1px 0 rgba(245, 193, 86, 0.16),
+    0 24px 50px -18px rgba(0, 0, 0, 0.62);
+  transition:
+    transform 450ms var(--ease-out),
+    border-color 400ms var(--ease-out),
+    box-shadow 450ms var(--ease-out);
+}
+
+.capability-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 193, 86, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 193, 86, 0.26),
+    0 28px 58px -14px rgba(0, 0, 0, 0.72);
+}
+
+.capability-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--glow, 0.55);
+  background: radial-gradient(
+    68% 60% at var(--glow-x, 85%) var(--glow-y, 12%),
+    rgba(245, 193, 86, 0.2),
+    rgba(92, 192, 212, 0.08) 45%,
+    transparent 72%
+  );
+  transition: opacity 450ms var(--ease-out);
+}
+
+.capability-card:hover .capability-glow {
+  opacity: min(1, calc(var(--glow, 0.55) + 0.28));
+}
+
+.capability-orbit {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 9999px;
+  border: 1px solid rgba(92, 192, 212, 0.24);
+  pointer-events: none;
+  opacity: var(--orbit, 0);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.capability-card:hover .capability-orbit {
+  opacity: calc(var(--orbit, 0) + 0.28);
+  transform: scale(1.06);
+}
+
+/* Subtle architectural SVG noise overlay */
+.grain-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+/* Corner L-bracket hairlines on grid cells */
+.corner-marks {
+  position: relative;
+}
+
+.corner-marks::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 320ms var(--ease-out);
+  background:
+    linear-gradient(#F5C156, #F5C156) top left / 14px 1.5px no-repeat,
+    linear-gradient(#F5C156, #F5C156) top left / 1.5px 14px no-repeat,
+    linear-gradient(#F5C156, #F5C156) top right / 14px 1.5px no-repeat,
+    linear-gradient(#F5C156, #F5C156) top right / 1.5px 14px no-repeat,
+    linear-gradient(#5CC0D4, #5CC0D4) bottom left / 14px 1.5px no-repeat,
+    linear-gradient(#5CC0D4, #5CC0D4) bottom left / 1.5px 14px no-repeat,
+    linear-gradient(#5CC0D4, #5CC0D4) bottom right / 14px 1.5px no-repeat,
+    linear-gradient(#5CC0D4, #5CC0D4) bottom right / 1.5px 14px no-repeat;
+}
+
+.corner-marks:hover::after {
+  opacity: 0.9;
+}
+
+/* Animated perimeter conic highlight for spotlight cards */
+@keyframes border-trace-spin {
+  to {
+    --trace-angle: 360deg;
+  }
+}
+
+.border-trace {
+  position: relative;
+}
+
+.border-trace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--trace-angle),
+    transparent 0deg 285deg,
+    rgba(92, 192, 212, 0.45) 315deg,
+    rgba(245, 193, 86, 0.9) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-trace-spin 7s linear infinite;
+  animation-delay: var(--trace-delay, 0s);
+  opacity: 0.72;
+  transition: opacity 320ms var(--ease-out);
+}
+
+.border-trace:hover::before {
+  opacity: 1;
+}
+
+/* Hero load entrance + ambient breathing */
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter 0.78s var(--ease-out) both;
+}
+
+@keyframes hero-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+.animate-hero-breathe {
+  animation: hero-breathe 7.5s ease-in-out infinite;
+}
+
+@keyframes orbit-tilt {
+  0%,
+  100% {
+    transform: rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.025);
+  }
+}
+
+.animate-orbit-tilt {
+  animation: orbit-tilt 18s ease-in-out infinite;
+}
+
+@keyframes orbit-streak {
+  0% {
+    stroke-dashoffset: 480;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-orbit-streak {
+  stroke-dasharray: 90 390;
+  animation: orbit-streak 8s linear infinite;
 }
 
 @keyframes marquee-scroll {
@@ -89,7 +342,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -108,7 +361,7 @@
 }
 
 .animate-identity-enter {
-  animation: identity-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: identity-enter 0.28s var(--ease-out) both;
 }
 
 .no-scrollbar {
@@ -126,7 +379,17 @@
   }
 
   .animate-marquee,
-  .animate-identity-enter {
+  .animate-identity-enter,
+  .animate-hero-enter,
+  .animate-hero-breathe,
+  .animate-orbit-tilt,
+  .animate-orbit-streak,
+  .border-trace::before {
     animation: none;
+  }
+
+  .choice-card,
+  .capability-card {
+    transition: none;
   }
 }

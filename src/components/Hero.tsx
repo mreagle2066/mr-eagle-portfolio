@@ -49,24 +49,31 @@ export function Hero({
       id="top"
       className="relative overflow-hidden bg-[#16110D] pt-12 pb-4 sm:pt-20 sm:pb-6"
     >
-      {/* Subtle warm chestnut radial glow */}
+      {/* Subtle warm chestnut & teal atmospheric backdrop + grain */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[520px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(143,61,14,0.18)_0%,rgba(23,50,61,0.12)_48%,transparent_72%)] blur-2xl"
+        className="animate-hero-breathe pointer-events-none absolute -top-24 left-1/2 h-[540px] w-[820px] rounded-full bg-[radial-gradient(circle,rgba(201,101,36,0.22)_0%,rgba(23,50,61,0.16)_48%,transparent_72%)] blur-2xl"
       />
+      <div aria-hidden="true" className="grain-layer" />
 
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid items-center gap-10 md:grid-cols-[1.12fr_0.88fr] md:gap-12 lg:gap-16">
           {/* Left Column */}
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#5CC0D4]/30 bg-[#17323D]/70 px-3.5 py-1.5 shadow-warm">
+            <div
+              style={{ animationDelay: "0ms" }}
+              className="animate-hero-enter inline-flex items-center gap-2.5 rounded-full border border-[#5CC0D4]/30 bg-[#17323D]/75 px-3.5 py-1.5 shadow-warm"
+            >
               <span className="h-2 w-2 rounded-full bg-[#F5C156]" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#BCE4ED]">
                 WEB3 MARKETING OPERATOR
               </span>
             </div>
 
-            <h1 className="mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.65rem]">
+            <h1
+              style={{ animationDelay: "90ms" }}
+              className="animate-hero-enter mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.65rem]"
+            >
               I build the stories and systems that move{" "}
               <span className="relative inline-block italic text-[#5CC0D4]">
                 Web3 projects
@@ -88,30 +95,69 @@ export function Hero({
               .
             </h1>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div
+              style={{ animationDelay: "180ms" }}
+              className="animate-hero-enter mt-8 flex flex-wrap items-center gap-4"
+            >
               <SectionLink
                 sectionId="contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
               >
                 Work with me
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </SectionLink>
               <SectionLink
                 sectionId="work"
-                className="inline-flex items-center gap-2 rounded-full border border-[#F3ECE0]/22 bg-[#241C15] px-6 py-3.5 text-sm font-medium text-[#F3ECE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5CC0D4] hover:bg-[#17323D]"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#F3ECE0]/22 bg-[#241C15] px-6 py-3.5 text-sm font-medium text-[#F3ECE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#5CC0D4] hover:bg-[#17323D]"
               >
                 Explore my work
-                <ArrowDownRight className="h-4 w-4 text-[#F5C156]" />
+                <ArrowDownRight className="h-4 w-4 text-[#F5C156] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </SectionLink>
             </div>
           </div>
 
           {/* Right Column */}
           <div
-            className="relative mx-auto w-full max-w-[440px] md:ml-auto md:mr-0"
+            style={{ animationDelay: "140ms" }}
+            className="animate-hero-enter relative mx-auto w-full max-w-[440px] md:ml-auto md:mr-0"
             onMouseEnter={() => onPauseChange(true)}
             onMouseLeave={() => onPauseChange(false)}
           >
+            {/* Subtle animated SVG orbital arc halo behind portrait */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 500 500"
+              fill="none"
+              className="animate-orbit-tilt pointer-events-none absolute -inset-8 z-0 h-[calc(100%+4rem)] w-[calc(100%+4rem)] opacity-65"
+            >
+              <ellipse
+                cx="250"
+                cy="250"
+                rx="236"
+                ry="168"
+                stroke="rgba(245, 193, 86, 0.22)"
+                strokeWidth="1"
+              />
+              <ellipse
+                cx="250"
+                cy="250"
+                rx="236"
+                ry="168"
+                stroke="#F5C156"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                className="animate-orbit-streak"
+              />
+              <ellipse
+                cx="250"
+                cy="250"
+                rx="202"
+                ry="236"
+                stroke="rgba(92, 192, 212, 0.16)"
+                strokeWidth="1"
+              />
+            </svg>
+
             {/* Burnt sienna & golden amber offset frame with subtle parallax */}
             <div
               aria-hidden="true"
@@ -121,12 +167,15 @@ export function Hero({
               className="pointer-events-none absolute -bottom-3.5 -right-3.5 left-3.5 top-3.5 rounded-[2rem] border border-[#F5C156]/35 bg-gradient-to-br from-[#B55014] to-[#7A350B] will-change-transform sm:-bottom-5 sm:-right-5 sm:left-5 sm:top-5"
             />
 
-            {/* Top availability badge */}
+            {/* Top availability badge with live pulse */}
             <div
               style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
               className="relative z-20 mb-3 inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-4 py-1.5 shadow-warm will-change-transform sm:absolute sm:-top-4 sm:left-6 sm:mb-0"
             >
-              <span className="h-2 w-2 rounded-full bg-[#5CC0D4]" />
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+              </span>
               <span className="text-xs font-medium text-[#F3ECE0]">
                 Available for the right build
               </span>
@@ -200,7 +249,8 @@ export function Hero({
       </div>
 
       {/* Horizontal scrolling brand strip */}
-      <div className="relative mt-16 border-y border-[#F5C156]/30 bg-gradient-to-r from-[#17323D] via-[#1E4352] to-[#17323D] py-5 shadow-warm sm:mt-20">
+      <div className="relative mt-16 overflow-hidden border-y border-[#F5C156]/30 bg-gradient-to-r from-[#17323D] via-[#1E4352] to-[#17323D] py-5 shadow-warm sm:mt-20">
+        <div aria-hidden="true" className="grain-layer" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#17323D] to-transparent sm:w-24"

@@ -119,9 +119,10 @@ export function ProofOfWork() {
   return (
     <section
       id="proof-of-work"
-      className="border-b border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
+      className="relative overflow-hidden border-b border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+      <div aria-hidden="true" className="grain-layer" />
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-8 border-b border-[#F3ECE0]/15 pb-10 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
@@ -147,10 +148,10 @@ export function ProofOfWork() {
                 href={BRAND.telegramPowUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7EB]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7EB]"
               >
                 View my PoW on TG
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
               <div className="flex items-center gap-2">
@@ -193,24 +194,22 @@ export function ProofOfWork() {
               <article
                 key={slot.number}
                 data-pow-card
-                className="group flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#F5C156]/25 bg-[#14100C] text-[#F3ECE0] shadow-warm-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F5C156]/75 sm:w-[350px]"
+                className="card-surface group flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-[#F5C156]/25 text-[#F3ECE0] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#F5C156]/75 sm:w-[350px]"
               >
-                <div className="h-1.5 w-full bg-[#F5C156]" />
-
                 {slot.imageSrc && (
                   <button
                     type="button"
                     onClick={() => {
                       if (!movedRef.current) setLightboxIndex(idx);
                     }}
-                    className="relative m-3 mb-0 flex h-[340px] items-center justify-center overflow-hidden rounded-2xl border border-[#F5C156]/15 bg-[#1D1610] p-2.5 focus:outline-none"
+                    className="relative m-3 mb-0 flex h-[340px] items-center justify-center overflow-hidden rounded-2xl border border-[#F5C156]/15 bg-[radial-gradient(circle_at_50%_30%,rgba(245,193,86,0.08),transparent_68%),#14100C] p-2.5 focus:outline-none"
                     aria-label={`Enlarge ${slot.title} screenshot`}
                   >
                     <img
                       src={slot.imageSrc}
                       alt={`${slot.category} — ${slot.title}`}
                       draggable={false}
-                      className="h-full w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      className="h-full w-full rounded-xl object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                     />
                     <span className="pointer-events-none absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5C156]/30 bg-[#14100C]/85 text-[#F5C156] opacity-95 backdrop-blur-sm transition-transform duration-200 group-hover:scale-110">
                       <Expand className="h-3.5 w-3.5" />

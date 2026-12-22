@@ -126,15 +126,25 @@ export function Navbar({ activeIdentity }: NavbarProps) {
           })}
         </nav>
 
-        <div className="hidden shrink-0 md:block">
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
+          <SectionLink
+            sectionId="contact"
+            className="hidden items-center gap-2 rounded-full border border-[#5CC0D4]/30 bg-[#17323D]/70 px-3 py-1.5 text-[11px] font-medium text-[#BCE4ED] transition-colors hover:border-[#5CC0D4] lg:inline-flex"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+            </span>
+            Available
+          </SectionLink>
           <a
             href={BRAND.calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F5C156] px-5 py-2.5 text-sm font-semibold text-[#14100C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
+            className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F5C156] px-5 py-2.5 text-sm font-semibold text-[#14100C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
           >
             Book a call
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
 

@@ -45,57 +45,120 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-[#F5C156]/20 bg-gradient-to-br from-[#8F3D0E] via-[#7A330B] to-[#5B2406] py-20 text-[#FFF7EB] sm:py-28"
+      className="relative overflow-hidden border-t border-[#F5C156]/20 bg-gradient-to-br from-[#8F3D0E] via-[#7A330B] to-[#5B2406] py-20 text-[#FFF7EB] sm:py-28"
     >
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+      <div aria-hidden="true" className="grain-layer" />
+      <div className="relative mx-auto max-w-5xl px-6 sm:px-8">
         <Reveal variant="scale">
-          <div className="overflow-hidden rounded-[2rem] border border-[#F5C156]/35 bg-[#14100C] text-[#F3ECE0] shadow-warm-lg">
-            <div className="h-2 w-full bg-gradient-to-r from-[#3B6D7E] via-[#F5C156] to-[#C96524]" />
+          <div className="card-surface border-trace overflow-hidden rounded-[2rem] border border-[#F5C156]/35 text-[#F3ECE0]">
+            <div className="px-6 py-12 sm:px-12 sm:py-16 lg:px-14">
+              <div className="text-center">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-4 py-1.5 shadow-warm">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#BCE4ED]">
+                    Direct Line · No Long Forms
+                  </span>
+                </div>
 
-            <div className="px-6 py-12 text-center sm:px-12 sm:py-16 lg:px-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-4 py-1.5 shadow-warm">
-                <span className="h-2 w-2 rounded-full bg-[#F5C156]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#BCE4ED]">
-                  Direct Line · No Long Forms
-                </span>
+                <h2 className="mx-auto mt-6 max-w-3xl font-serif text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.25rem]">
+                  The next big Web3 project{" "}
+                  <span className="italic text-[#F5C156]">could be yours</span>.
+                </h2>
+
+                <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#C8BBA8] sm:text-lg">
+                  Let&apos;s sharpen your positioning, build real community
+                  momentum, and put your product in the spotlight. Choose how you
+                  want to start.
+                </p>
               </div>
 
-              <h2 className="mx-auto mt-6 max-w-3xl font-serif text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.35rem]">
-                The next big Web3 project{" "}
-                <span className="italic text-[#F5C156]">could be yours</span>.
-              </h2>
-
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#C8BBA8] sm:text-lg">
-                Let&apos;s sharpen your positioning, build real community
-                momentum, and put your product in the spotlight. Ready to begin?
-              </p>
-
-              {/* High-intent direct Telegram & Calendly CTAs */}
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+              {/* Two tactile choice cards */}
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
                 <a
                   href={BRAND.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#F5C156] px-8 py-4 text-base font-semibold text-[#14100C] shadow-warm-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
+                  className="choice-card group flex flex-col justify-between rounded-[1.5rem] p-6 text-left sm:p-7"
                 >
-                  <span>Send a Message on Telegram</span>
-                  <SocialIcon id="telegram" />
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full bg-[#F5C156] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#14100C]">
+                        Fastest
+                      </span>
+                      <span className="font-mono text-xs text-[#C8BBA8]/75">
+                        01
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 font-serif text-2xl font-medium text-[#F3ECE0]">
+                      Send a Message on Telegram
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#C8BBA8]">
+                      Drop what you&apos;re building and where growth feels
+                      stuck — direct, async, and zero friction.
+                    </p>
+                  </div>
+
+                  <div className="mt-6">
+                    <div className="grid grid-cols-3 divide-x divide-[#F3ECE0]/12 border-y border-[#F3ECE0]/12 py-3 text-center text-[11px] font-medium text-[#C8BBA8]">
+                      <span>Direct DM</span>
+                      <span>Quick reply</span>
+                      <span>No forms</span>
+                    </div>
+
+                    <div className="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] transition-colors duration-200 group-hover:bg-[#C96524] group-hover:text-[#FFF7EB]">
+                      <span>Send a Message on Telegram</span>
+                      <SocialIcon id="telegram" />
+                    </div>
+                  </div>
                 </a>
 
                 <a
                   href={BRAND.calendlyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#5CC0D4]/40 bg-[#17323D] px-7 py-4 text-sm font-semibold text-[#BCE4ED] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C156] hover:text-[#F5C156]"
+                  className="choice-card group flex flex-col justify-between rounded-[1.5rem] p-6 text-left sm:p-7"
                 >
-                  <Calendar className="h-4 w-4" />
-                  <span>Schedule via Calendly</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full border border-[#5CC0D4]/45 bg-[#17323D] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#BCE4ED]">
+                        Strategy Call
+                      </span>
+                      <span className="font-mono text-xs text-[#C8BBA8]/75">
+                        02
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 font-serif text-2xl font-medium text-[#F3ECE0]">
+                      Book a Discovery Call
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#C8BBA8]">
+                      A focused 1:1 session to review positioning, GTM priorities,
+                      and community growth systems.
+                    </p>
+                  </div>
+
+                  <div className="mt-6">
+                    <div className="grid grid-cols-3 divide-x divide-[#F3ECE0]/12 border-y border-[#F3ECE0]/12 py-3 text-center text-[11px] font-medium text-[#C8BBA8]">
+                      <span>Positioning</span>
+                      <span>GTM Audit</span>
+                      <span>Next Steps</span>
+                    </div>
+
+                    <div className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#5CC0D4]/45 bg-[#17323D] px-6 py-3.5 text-sm font-semibold text-[#BCE4ED] transition-colors duration-200 group-hover:border-[#F5C156] group-hover:bg-[#F5C156] group-hover:text-[#14100C]">
+                      <Calendar className="h-4 w-4" />
+                      <span>Schedule via Calendly</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                  </div>
                 </a>
               </div>
 
               {/* Direct email & social links */}
-              <div className="mt-11 flex flex-col items-center justify-between gap-5 border-t border-[#F3ECE0]/12 pt-8 sm:flex-row">
+              <div className="mt-10 flex flex-col items-center justify-between gap-5 border-t border-[#F3ECE0]/12 pt-8 sm:flex-row">
                 <a
                   href={`mailto:${BRAND.email}`}
                   className="group inline-flex items-center gap-2.5 rounded-full border border-[#F5C156]/25 bg-[#1D1610] px-5 py-2.5 text-sm font-medium text-[#F3ECE0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C156] hover:text-[#F5C156]"

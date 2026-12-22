@@ -10,50 +10,48 @@ export function About() {
   return (
     <section
       id="about"
-      className="border-y border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
+      className="relative overflow-hidden border-y border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+      <div aria-hidden="true" className="grain-layer" />
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
           <div className="grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-            {/* Left side: Henry Raymond identity card */}
+            {/* Left side: Henry Raymond identity card with rotating border sheen */}
             <div className="lg:sticky lg:top-28">
-              <div className="overflow-hidden rounded-3xl border border-[#F5C156]/30 bg-[#14100C] shadow-warm-lg">
-                <div className="h-1.5 w-full bg-[#F5C156]" />
-                <div className="p-6">
-                  <div className="flex items-center gap-4">
-                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#F5C156]/75 bg-[#1D1610]">
-                      <img
-                        src={BRAND.portraitImage}
-                        alt="Henry Raymond — LinkedIn & Substack portrait"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F5C156]">
-                        Behind the moniker
-                      </p>
-                      <p className="mt-0.5 font-serif text-xl font-medium text-[#F3ECE0]">
-                        {BRAND.realName}
-                      </p>
-                      <p className="text-xs text-[#C8BBA8]">
-                        {BRAND.name} · {BRAND.handle}
-                      </p>
-                    </div>
+              <div className="card-surface border-trace overflow-hidden rounded-3xl border border-[#F5C156]/30 p-6 sm:p-7">
+                <div className="flex items-center gap-4">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#F5C156]/75 bg-[#1D1610]">
+                    <img
+                      src={BRAND.portraitImage}
+                      alt="Henry Raymond — LinkedIn & Substack portrait"
+                      className="h-full w-full object-cover object-top"
+                    />
                   </div>
-
-                  <p className="mt-4 border-t border-[#F3ECE0]/12 pt-4 text-sm leading-relaxed text-[#C8BBA8]">
-                    Writing &amp; leadership on LinkedIn and Substack as Henry
-                    Raymond; building in Web3 as Mr Eagle.
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#5CC0D4]/40 bg-[#17323D] px-3 py-1 text-xs font-medium text-[#BCE4ED]">
-                      Web3 Growth Strategist
-                    </span>
-                    <span className="rounded-full border border-[#F5C156]/25 bg-[#1D1610] px-3 py-1 text-xs font-medium text-[#F5C156]">
-                      Positioning · GTM · Growth
-                    </span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F5C156]">
+                      Behind the moniker
+                    </p>
+                    <p className="mt-0.5 font-serif text-xl font-medium text-[#F3ECE0]">
+                      {BRAND.realName}
+                    </p>
+                    <p className="text-xs text-[#C8BBA8]">
+                      {BRAND.name} · {BRAND.handle}
+                    </p>
                   </div>
+                </div>
+
+                <p className="mt-5 border-t border-[#F3ECE0]/12 pt-4 text-sm leading-relaxed text-[#C8BBA8]">
+                  Writing &amp; leadership on LinkedIn and Substack as Henry
+                  Raymond; building in Web3 as Mr Eagle.
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-[#5CC0D4]/40 bg-[#17323D] px-3 py-1 text-xs font-medium text-[#BCE4ED]">
+                    Web3 Growth Strategist
+                  </span>
+                  <span className="rounded-full border border-[#F5C156]/25 bg-[#1D1610] px-3 py-1 text-xs font-medium text-[#F5C156]">
+                    Positioning · GTM · Growth
+                  </span>
                 </div>
               </div>
             </div>
@@ -96,7 +94,7 @@ export function About() {
                   {ABOUT_FOCUS_POINTS.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3 rounded-2xl border border-[#F5C156]/22 bg-[#14100C] p-4 text-sm leading-relaxed text-[#F3ECE0] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C156]/60"
+                      className="card-surface flex items-start gap-3 rounded-2xl border border-[#F5C156]/22 p-4 text-sm leading-relaxed text-[#F3ECE0] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C156]/60"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5CC0D4]" />
                       <span>{point}</span>
@@ -108,31 +106,28 @@ export function About() {
           </div>
         </Reveal>
 
-        {/* Three Principle Cards */}
-        <Reveal delayMs={120}>
-          <div className="mt-16 grid gap-6 border-t border-[#F3ECE0]/15 pt-12 md:grid-cols-3">
+        {/* Three Ethos Pillars in hairline 1px matrix */}
+        <Reveal delayMs={120} variant="scale">
+          <div className="mt-16 grid gap-px overflow-hidden rounded-[1.75rem] border border-[#F5C156]/25 bg-[#F5C156]/20 shadow-warm-lg md:grid-cols-3">
             {ABOUT_PRINCIPLES.map((principle) => (
               <div
                 key={principle.number}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#F5C156]/25 bg-[#14100C] shadow-warm-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F5C156]/70"
+                className="corner-marks card-surface group flex h-full flex-col p-6 transition-colors duration-300 hover:bg-[#1E1712] sm:p-7"
               >
-                <div className="h-1.5 w-full bg-[#C96524]" />
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#F5C156] px-2.5 font-serif text-xs font-semibold text-[#14100C]">
-                      {principle.number}
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#BCE4ED]/75">
-                      Ethos
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-serif text-xl font-medium text-[#F3ECE0]">
-                    {principle.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#C8BBA8]">
-                    {principle.description}
-                  </p>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#F5C156] px-2.5 font-serif text-xs font-semibold text-[#14100C]">
+                    {principle.number}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#BCE4ED]/75">
+                    Ethos
+                  </span>
                 </div>
+                <h3 className="mt-5 font-serif text-xl font-medium text-[#F3ECE0]">
+                  {principle.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#C8BBA8]">
+                  {principle.description}
+                </p>
               </div>
             ))}
           </div>

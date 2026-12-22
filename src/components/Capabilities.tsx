@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import {
   ArrowUpRight,
   Compass,
@@ -23,13 +24,67 @@ const ICON_MAP: Record<CapabilityItem["iconName"], LucideIcon> = {
   Handshake,
 };
 
+interface CardLightConfig {
+  glowX: string;
+  glowY: string;
+  glow: number;
+  orbit: number;
+  orbitClass: string;
+}
+
+const CAPABILITY_LIGHTING: CardLightConfig[] = [
+  {
+    glowX: "86%",
+    glowY: "10%",
+    glow: 0.9,
+    orbit: 0,
+    orbitClass: "-right-20 -top-20",
+  },
+  {
+    glowX: "20%",
+    glowY: "88%",
+    glow: 0.45,
+    orbit: 0.55,
+    orbitClass: "-right-16 -top-16",
+  },
+  {
+    glowX: "85%",
+    glowY: "85%",
+    glow: 0.85,
+    orbit: 0,
+    orbitClass: "-bottom-20 -right-20",
+  },
+  {
+    glowX: "18%",
+    glowY: "16%",
+    glow: 0.45,
+    orbit: 0.55,
+    orbitClass: "-bottom-20 -right-16",
+  },
+  {
+    glowX: "82%",
+    glowY: "14%",
+    glow: 0.85,
+    orbit: 0,
+    orbitClass: "-right-20 -top-20",
+  },
+  {
+    glowX: "50%",
+    glowY: "90%",
+    glow: 0.5,
+    orbit: 0.55,
+    orbitClass: "-right-16 -bottom-16",
+  },
+];
+
 export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="border-t border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
+      className="relative overflow-hidden border-t border-[#5CC0D4]/20 bg-gradient-to-br from-[#1E4352] via-[#17323D] to-[#11262F] py-20 text-[#F3ECE0] sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+      <div aria-hidden="true" className="grain-layer" />
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 border-b border-[#F3ECE0]/15 pb-8 md:flex-row md:items-end">
             <div className="max-w-xl">
@@ -54,21 +109,38 @@ export function Capabilities() {
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((cap, idx) => {
             const Icon = ICON_MAP[cap.iconName];
+            const light = CAPABILITY_LIGHTING[idx % CAPABILITY_LIGHTING.length];
+            const cardVars = {
+              "--glow-x": light.glowX,
+              "--glow-y": light.glowY,
+              "--glow": String(light.glow),
+              "--orbit": String(light.orbit),
+              "--edge": "0.24",
+            } as CSSProperties;
+
             return (
-              <Reveal key={cap.number} delayMs={idx * 55}>
-                <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#F5C156]/25 bg-[#14100C] text-[#F3ECE0] shadow-warm-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F5C156]/75">
-                  <div className="h-1.5 w-full bg-[#F5C156]" />
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <Reveal key={cap.number} delayMs={idx * 65}>
+                <div
+                  style={cardVars}
+                  className="capability-card group flex h-full min-h-[17rem] flex-col rounded-[1.5rem] p-6 sm:p-7"
+                >
+                  <div aria-hidden="true" className="capability-glow" />
+                  <div
+                    aria-hidden="true"
+                    className={`capability-orbit ${light.orbitClass}`}
+                  />
+
+                  <div className="relative z-10 flex flex-1 flex-col">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#F5C156] px-2.5 font-serif text-xs font-semibold text-[#14100C]">
+                      <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#F5C156]">
                         {cap.number}
                       </span>
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#5CC0D4]/35 bg-[#17323D] text-[#BCE4ED] transition-colors duration-300 group-hover:border-[#F5C156] group-hover:bg-[#F5C156] group-hover:text-[#14100C]">
-                        <Icon className="h-5 w-5" />
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#5CC0D4]/35 bg-[#14100C]/80 text-[#5CC0D4] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#F5C156] group-hover:bg-[#F5C156] group-hover:text-[#14100C]">
+                        <Icon className="h-5 w-5" strokeWidth={1.6} />
                       </div>
                     </div>
 
-                    <h3 className="mt-6 font-serif text-2xl font-medium text-[#F3ECE0]">
+                    <h3 className="mt-7 font-serif text-2xl font-medium text-[#F3ECE0]">
                       {cap.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#C8BBA8]">
@@ -78,7 +150,7 @@ export function Capabilities() {
                     <div className="mt-auto pt-7">
                       <SectionLink
                         sectionId="contact"
-                        className="inline-flex items-center gap-2 rounded-full border border-[#F5C156]/40 bg-[#1D1610] px-4 py-2 text-xs font-semibold text-[#F5C156] transition-all duration-200 group-hover:border-[#F5C156] group-hover:bg-[#F5C156] group-hover:text-[#14100C]"
+                        className="inline-flex items-center gap-2 rounded-full border border-[#F5C156]/35 bg-[#14100C]/85 px-4 py-2 text-xs font-semibold text-[#F5C156] transition-all duration-200 group-hover:border-[#F5C156] group-hover:bg-[#F5C156] group-hover:text-[#14100C]"
                       >
                         <span>Start a conversation</span>
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
