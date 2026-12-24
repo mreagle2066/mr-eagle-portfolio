@@ -212,6 +212,8 @@ export function ProofOfWork() {
                       src={slot.imageSrc}
                       alt={`${slot.category} — ${slot.title}`}
                       draggable={false}
+                      loading={idx < 2 ? "eager" : "lazy"}
+                      decoding="async"
                       className="h-full w-full rounded-xl object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                     />
                     <span className="pointer-events-none absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5C156]/30 bg-[#14100C]/85 text-[#F5C156] opacity-95 backdrop-blur-sm transition-transform duration-200 group-hover:scale-110">

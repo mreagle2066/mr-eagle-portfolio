@@ -117,20 +117,20 @@ export function Hero({
           timeoutId = setTimeout(step, 5200);
           return;
         }
-        timeoutId = setTimeout(step, 36);
+        timeoutId = setTimeout(step, 11);
       } else {
         count -= 1;
         setTypedCount(count);
         if (count <= HEADLINE_ANCHOR.length) {
           direction = "forward";
-          timeoutId = setTimeout(step, 320);
+          timeoutId = setTimeout(step, 260);
           return;
         }
-        timeoutId = setTimeout(step, 18);
+        timeoutId = setTimeout(step, 10);
       }
     };
 
-    timeoutId = setTimeout(step, 180);
+    timeoutId = setTimeout(step, 20);
     return () => {
       cancelled = true;
       clearTimeout(timeoutId);
@@ -147,10 +147,10 @@ export function Hero({
       id="top"
       className="relative overflow-hidden bg-[#16110D] pt-12 pb-4 sm:pt-20 sm:pb-6"
     >
-      {/* Subtle warm chestnut & teal atmospheric backdrop + grain */}
+      {/* Subtle warm chestnut & teal atmospheric backdrop (zero-blur gradient) + grain */}
       <div
         aria-hidden="true"
-        className="animate-hero-breathe pointer-events-none absolute -top-24 left-1/2 h-[540px] w-[820px] rounded-full bg-[radial-gradient(circle,rgba(201,101,36,0.22)_0%,rgba(23,50,61,0.16)_48%,transparent_72%)] blur-2xl"
+        className="animate-hero-breathe pointer-events-none absolute -top-24 left-1/2 h-[540px] w-[820px] rounded-full bg-[radial-gradient(circle,rgba(201,101,36,0.20)_0%,rgba(23,50,61,0.12)_45%,transparent_72%)]"
       />
       <div aria-hidden="true" className="grain-layer" />
 
@@ -216,7 +216,7 @@ export function Hero({
             </h1>
 
             <div
-              style={{ animationDelay: "180ms" }}
+              style={{ animationDelay: "440ms" }}
               className="animate-hero-enter mt-8 flex flex-wrap items-center gap-4"
             >
               <SectionLink
@@ -236,9 +236,9 @@ export function Hero({
             </div>
           </div>
 
-          {/* Right Column */}
+          {/* Right Column (enters after Hero headline completes top-to-bottom sequence) */}
           <div
-            style={{ animationDelay: "140ms" }}
+            style={{ animationDelay: "660ms" }}
             className="animate-hero-enter relative mx-auto w-full max-w-[440px] md:ml-auto md:mr-0"
             onMouseEnter={() => onPauseChange(true)}
             onMouseLeave={() => onPauseChange(false)}
@@ -328,6 +328,8 @@ export function Hero({
                       src={slide.src}
                       alt={slide.alt}
                       aria-hidden={!isActive}
+                      fetchPriority={index === 0 ? "high" : "low"}
+                      decoding={index === 0 ? "sync" : "async"}
                       className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-500 ease-in-out ${
                         isActive
                           ? "opacity-100 scale-100"
@@ -391,8 +393,11 @@ export function Hero({
         </div>
       </div>
 
-      {/* Horizontal scrolling brand strip */}
-      <div className="relative mt-10 overflow-hidden border-y border-[#F5C156]/30 bg-gradient-to-r from-[#17323D] via-[#1E4352] to-[#17323D] py-5 shadow-warm sm:mt-20">
+      {/* Horizontal scrolling brand strip (enters last in top-to-bottom Hero flow) */}
+      <div
+        style={{ animationDelay: "800ms" }}
+        className="animate-hero-enter relative mt-10 overflow-hidden border-y border-[#F5C156]/30 bg-gradient-to-r from-[#17323D] via-[#1E4352] to-[#17323D] py-5 shadow-warm sm:mt-20"
+      >
         <div aria-hidden="true" className="grain-layer" />
         <div
           aria-hidden="true"

@@ -251,14 +251,14 @@
   transform: scale(1.06);
 }
 
-/* Subtle architectural SVG noise overlay */
+/* Subtle lightweight texture overlay (no heavy mix-blend-mode rasterization) */
 .grain-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.065;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(243, 236, 224, 0.45) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
 }
 
 /* Corner L-bracket hairlines on grid cells */
@@ -474,22 +474,20 @@
   animation: beam-sweep 19s ease-in-out infinite;
 }
 
-/* Hero load entrance + ambient breathing */
+/* Hero load entrance + ambient breathing (GPU transform + opacity only) */
 @keyframes hero-enter {
   0% {
     opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
+    transform: translate3d(0, 12px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-hero-enter {
-  animation: hero-enter 0.78s var(--ease-out) both;
+  animation: hero-enter 0.42s var(--ease-out) both;
 }
 
 @keyframes hero-breathe {

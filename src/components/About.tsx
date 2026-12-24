@@ -24,6 +24,8 @@ export function About() {
                     <img
                       src={BRAND.portraitImage}
                       alt="Henry Raymond — LinkedIn & Substack portrait"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top"
                     />
                   </div>

@@ -61,11 +61,18 @@ export function PortfolioPage({ initialSection }: PortfolioPageProps) {
     ).matches;
     if (prefersReducedMotion || identityPaused) return;
 
-    const timer = setInterval(() => {
-      setActiveIdentity((prev) => (prev + 1) % IDENTITY_SLIDES.length);
-    }, 2200);
+    let timer: ReturnType<typeof setInterval> | undefined;
+    // Let the top-to-bottom Hero entrance & typewriter settle before starting image rotation.
+    const startDelay = setTimeout(() => {
+      timer = setInterval(() => {
+        setActiveIdentity((prev) => (prev + 1) % IDENTITY_SLIDES.length);
+      }, 2200);
+    }, 900);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(startDelay);
+      if (timer) clearInterval(timer);
+    };
   }, [identityPaused]);
 
   return (

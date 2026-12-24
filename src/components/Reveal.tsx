@@ -12,10 +12,10 @@ interface RevealProps {
 }
 
 const HIDDEN_CLASSES: Record<RevealVariant, string> = {
-  up: "opacity-0 blur-[5px] translate-y-6 scale-[0.985]",
-  left: "opacity-0 blur-[5px] -translate-x-6 scale-[0.99]",
-  right: "opacity-0 blur-[5px] translate-x-6 scale-[0.99]",
-  scale: "opacity-0 blur-[4px] translate-y-4 scale-[0.95]",
+  up: "opacity-0 translate-y-4 scale-[0.99]",
+  left: "opacity-0 -translate-x-4 scale-[0.99]",
+  right: "opacity-0 translate-x-4 scale-[0.99]",
+  scale: "opacity-0 translate-y-3 scale-[0.97]",
 };
 
 export function Reveal({
@@ -86,12 +86,12 @@ export function Reveal({
     <div
       ref={ref}
       style={{
-        transitionDelay: `${delayMs}ms`,
+        transitionDelay: `${Math.min(delayMs, 180)}ms`,
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-all duration-[800ms] will-change-transform ${
+      className={`transition-all duration-[420ms] will-change-transform ${
         visible
-          ? "opacity-100 blur-0 translate-x-0 translate-y-0 scale-100"
+          ? "opacity-100 translate-x-0 translate-y-0 scale-100"
           : HIDDEN_CLASSES[variant]
       } ${className}`}
     >
