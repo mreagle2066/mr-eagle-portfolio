@@ -82,37 +82,31 @@ export function Hero({
               className="animate-hero-enter mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.65rem]"
             >
               Helping founders position, launch, and{" "}
-              <span className="relative inline-block italic text-[#5CC0D4]">
-                grow bold tech
-                <svg
-                  viewBox="0 0 260 18"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M3 12.5C64 4.5 162 2.5 257 10.5"
-                    stroke="#C96524"
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+              <span className="whitespace-nowrap">
+                <span className="relative inline-block italic text-[#5CC0D4]">
+                  grow bold tech
+                  <svg
+                    viewBox="0 0 260 18"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M3 12.5C64 4.5 162 2.5 257 10.5"
+                      stroke="#C96524"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+                .
               </span>
-              .
             </h1>
-
-            <p
-              style={{ animationDelay: "135ms" }}
-              className="animate-hero-enter mt-5 max-w-lg text-base leading-relaxed text-[#C8BBA8] sm:text-[17px]"
-            >
-              GTM, brand, content, and community across AI, Web3, prediction
-              markets, and technical products.
-            </p>
 
             <div
               style={{ animationDelay: "180ms" }}
-              className="animate-hero-enter mt-7 flex flex-wrap items-center gap-4"
+              className="animate-hero-enter mt-8 flex flex-wrap items-center gap-4"
             >
               <SectionLink
                 sectionId="contact"
