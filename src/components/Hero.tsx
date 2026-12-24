@@ -73,7 +73,7 @@ export function Hero({
             >
               <span className="h-2 w-2 rounded-full bg-[#F5C156]" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#BCE4ED]">
-                WEB3 MARKETING OPERATOR
+                MARKETING &amp; GROWTH STRATEGIST
               </span>
             </div>
 
@@ -81,9 +81,9 @@ export function Hero({
               style={{ animationDelay: "90ms" }}
               className="animate-hero-enter mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.65rem]"
             >
-              I build the stories and systems that move{" "}
+              Helping founders position, launch, and{" "}
               <span className="relative inline-block italic text-[#5CC0D4]">
-                Web3 projects
+                grow bold tech
                 <svg
                   viewBox="0 0 260 18"
                   fill="none"
@@ -102,9 +102,17 @@ export function Hero({
               .
             </h1>
 
+            <p
+              style={{ animationDelay: "135ms" }}
+              className="animate-hero-enter mt-5 max-w-lg text-base leading-relaxed text-[#C8BBA8] sm:text-[17px]"
+            >
+              GTM, brand, content, and community across AI, Web3, prediction
+              markets, and technical products.
+            </p>
+
             <div
               style={{ animationDelay: "180ms" }}
-              className="animate-hero-enter mt-8 flex flex-wrap items-center gap-4"
+              className="animate-hero-enter mt-7 flex flex-wrap items-center gap-4"
             >
               <SectionLink
                 sectionId="contact"

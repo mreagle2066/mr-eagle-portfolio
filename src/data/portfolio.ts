@@ -46,7 +46,7 @@ export const BRAND = {
   eagleImage: "/images/eagle-avatar.jpg",
   portraitImage: "/images/henry-raymond.jpg",
   shortBio:
-    "I build for Web3 teams: Positioning, GTM, Growth and Community | Content Marketing | CMO @twin3_ai | Follow for Growth Tips.",
+    "Marketing strategist helping founders position, launch & grow. GTM, brand, content & community.",
 };
 
 export interface SocialLinkItem {
@@ -107,7 +107,7 @@ export const IDENTITY_SLIDES: IdentitySlide[] = [
   },
   {
     src: BRAND.portraitImage,
-    alt: "Henry Raymond — Web3 marketer and growth strategist portrait",
+    alt: "Henry Raymond — Marketing and growth strategist portrait",
     name: "Henry Raymond",
     subtitle: "Growth Strategist",
     objectPosition: "object-top",
@@ -117,8 +117,8 @@ export const IDENTITY_SLIDES: IdentitySlide[] = [
 export const HERO_STATS = [
   {
     value: "7+",
-    title: "Web3 teams",
-    label: "Marketing, growth & ops",
+    title: "Teams backed",
+    label: "AI, Web3, markets & tech",
   },
   {
     value: "3",
@@ -143,7 +143,7 @@ export const MARQUEE_TEAMS = [
 ];
 
 export const ABOUT_FOCUS_POINTS = [
-  "Positioning and go-to-market strategy for Web3 products",
+  "Positioning and go-to-market strategy for technical products",
   "Growth systems connecting content, community, and conversion",
   "Content marketing that makes complex ideas easy to understand",
   "Hands-on leadership across distributed international teams",
@@ -272,7 +272,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     number: "04",
     title: "Content Marketing",
     description:
-      "Translating deep Web3 and AI concepts into crisp, human-first threads, articles, and brand messaging that travel organically.",
+      "Translating complex AI, Web3, and technical concepts into crisp, human-first threads, articles, and brand messaging that travel organically.",
     iconName: "PenTool",
     projectTypeOption: "Content marketing",
   },
@@ -311,7 +311,7 @@ export const APPROACH_PILLARS: PrincipleItem[] = [
     number: "03",
     title: "Useful beats performative",
     description:
-      "Web3 audiences spot empty hype fast. Teaching clearly, shipping consistently, and speaking like a real operator builds durable credibility.",
+      "Technical audiences spot empty hype fast. Teaching clearly, shipping consistently, and speaking like a real operator builds durable credibility.",
   },
 ];
 

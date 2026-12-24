@@ -137,9 +137,9 @@ export function ProofOfWork() {
                 <span className="italic text-[#F5C156]">behind the work</span>.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#D8E7EC]/88">
-                Real snapshots across Web3 positioning, community growth,
-                partnerships, and content execution. Swipe or click any card to
-                inspect full size.
+                Real snapshots across positioning, GTM launches, community
+                growth, partnerships, and content execution. Swipe or click any
+                card to inspect full size.
               </p>
             </div>
 

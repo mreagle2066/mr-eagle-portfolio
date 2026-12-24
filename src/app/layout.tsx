@@ -18,23 +18,23 @@ const inter = Inter({
 });
 
 const SITE_DESCRIPTION =
-  "7+ years helping Web3 founders turn ambitious products into clear positioning, high-conviction communities, and repeatable growth.";
+  "7+ years helping founders across AI, Web3, prediction markets, and tech turn ambitious products into clear positioning, community, and repeatable growth.";
 
 export const metadata: Metadata = {
-  title: "Mr Eagle · Henry Raymond — Web3 Marketer & Growth Strategist",
+  title: "Mr Eagle · Henry Raymond — Marketing & Growth Strategist",
   description: SITE_DESCRIPTION,
   icons: {
     icon: "/images/eagle-avatar.jpg",
   },
   openGraph: {
     siteName: "Mr Eagle · Henry Raymond",
-    title: "Mr Eagle · Henry Raymond — Web3 Marketer & Growth Strategist",
+    title: "Mr Eagle · Henry Raymond — Marketing & Growth Strategist",
     description: SITE_DESCRIPTION,
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Mr Eagle · Henry Raymond — Web3 Marketer & Growth Strategist",
+    title: "Mr Eagle · Henry Raymond — Marketing & Growth Strategist",
     description: SITE_DESCRIPTION,
   },
 };

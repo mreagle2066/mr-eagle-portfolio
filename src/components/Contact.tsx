@@ -64,7 +64,7 @@ export function Contact() {
                 </div>
 
                 <h2 className="mx-auto mt-6 max-w-3xl font-serif text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.25rem]">
-                  The next big Web3 project{" "}
+                  The next breakout product{" "}
                   <span className="italic text-[#F5C156]">could be yours</span>.
                 </h2>
 

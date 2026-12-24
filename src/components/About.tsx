@@ -42,12 +42,12 @@ export function About() {
 
                 <p className="mt-5 border-t border-[#F3ECE0]/12 pt-4 text-sm leading-relaxed text-[#C8BBA8]">
                   Writing &amp; leadership on LinkedIn and Substack as Henry
-                  Raymond; building in Web3 as Mr Eagle.
+                  Raymond; building across tech &amp; Web3 as Mr Eagle.
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-[#5CC0D4]/40 bg-[#17323D] px-3 py-1 text-xs font-medium text-[#BCE4ED]">
-                    Web3 Growth Strategist
+                    Marketing &amp; Growth Strategist
                   </span>
                   <span className="rounded-full border border-[#F5C156]/25 bg-[#1D1610] px-3 py-1 text-xs font-medium text-[#F5C156]">
                     Positioning · GTM · Growth
@@ -75,16 +75,16 @@ export function About() {
                 <p>
                   I am <span className="font-medium text-[#F3ECE0]">Mr Eagle</span>{" "}
                   (<span className="font-medium text-[#F5C156]">{BRAND.realName}</span>), a
-                  Web3 marketer focused on the work between a good product and
-                  the people who need to believe in it. My lane sits at the
-                  intersection of positioning, go-to-market, growth, community,
-                  and content.
+                  marketing strategist focused on the gap between a strong
+                  product and the market meant to adopt it. My lane sits at the
+                  intersection of positioning, GTM, brand, content, and
+                  community.
                 </p>
                 <p>
-                  From C-suite leadership to hands-on community and
-                  partnerships, I bridge high-level strategy with daily
-                  execution — turning ambitious Web3 products into brands people
-                  actually back.
+                  From C-suite leadership to hands-on growth across AI teams,
+                  prediction markets, Web3 protocols, and technical startups, I
+                  pair sharp strategy with daily execution — turning ambitious
+                  products into brands people actually back.
                 </p>
               </div>
 
