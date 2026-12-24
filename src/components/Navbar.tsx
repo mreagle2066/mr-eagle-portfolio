@@ -7,9 +7,9 @@ import type { ScrollTarget } from "@/lib/sections";
 import { SectionLink } from "./SectionLink";
 
 const NAV_LINKS: ReadonlyArray<{ label: string; sectionId: ScrollTarget }> = [
+  { label: "About", sectionId: "about" },
   { label: "Work", sectionId: "work" },
   { label: "Services", sectionId: "services" },
-  { label: "About", sectionId: "about" },
   { label: "Proof of Work", sectionId: "proof-of-work" },
   { label: "Contact", sectionId: "contact" },
 ];
