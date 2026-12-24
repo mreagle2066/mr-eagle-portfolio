@@ -134,7 +134,10 @@ export function ProofOfWork() {
               </div>
               <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-[#F3ECE0] sm:text-4xl lg:text-[2.75rem]">
                 The receipts{" "}
-                <span className="italic text-[#F5C156]">behind the work</span>.
+                <span className="animate-text-shimmer bg-gradient-to-r from-[#F5C156] via-[#FFF3D6] to-[#5CC0D4] italic">
+                  behind the work
+                </span>
+                .
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#D8E7EC]/88">
                 Real snapshots across positioning, GTM launches, community
@@ -148,7 +151,7 @@ export function ProofOfWork() {
                 href={BRAND.telegramPowUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7EB]"
+                className="btn-sheen group inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7EB]"
               >
                 View my PoW on TG
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

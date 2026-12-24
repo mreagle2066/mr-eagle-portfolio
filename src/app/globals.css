@@ -100,6 +100,66 @@
     0 22px 48px -18px rgba(0, 0, 0, 0.68);
 }
 
+/* Subtle diagonal sheen sweep across cards on hover */
+.hover-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -120%;
+  width: 55%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(245, 193, 86, 0.09) 50%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  transition: left 750ms var(--ease-out);
+}
+
+.hover-sheen:hover::after {
+  left: 165%;
+}
+
+/* Periodic subtle light sheen across primary amber CTAs */
+@keyframes button-sheen {
+  0%,
+  55% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  animation: button-sheen 5.5s ease-in-out infinite;
+}
+
 .choice-card {
   position: relative;
   overflow: hidden;
@@ -268,6 +328,152 @@
   opacity: 1;
 }
 
+/* Kinetic gradient shimmer for accented headings */
+@keyframes text-gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-text-shimmer {
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-gradient-flow 6s ease-in-out infinite;
+}
+
+/* Typewriter cursor + curved underline draw */
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caret-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes underline-draw {
+  0% {
+    stroke-dashoffset: 280;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-underline-draw {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 0;
+  animation: underline-draw 0.85s var(--ease-out) both;
+}
+
+/* Subtle floating bob for hero pills */
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+/* Site-wide drifting ambient background orbs, beam & rising particles */
+@keyframes float-orb-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(7vw, -5vh, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-5vw, 6vh, 0) scale(0.95);
+  }
+}
+
+@keyframes float-orb-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-8vw, -6vh, 0) scale(1.1);
+  }
+  75% {
+    transform: translate3d(6vw, 4vh, 0) scale(0.94);
+  }
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--p-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--p-drift, 24px), -45vh, 0) scale(1);
+  }
+  85% {
+    opacity: var(--p-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--p-drift, 24px) * -0.6), -105vh, 0) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes beam-sweep {
+  0% {
+    transform: translate3d(-45vw, -15vh, 0) rotate(-24deg);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(135vw, 25vh, 0) rotate(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-orb-a {
+  animation: float-orb-a 22s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: float-orb-b 27s ease-in-out infinite;
+}
+
+.animate-particle-rise {
+  animation: particle-rise var(--p-duration, 18s) linear infinite;
+  animation-delay: var(--p-delay, 0s);
+}
+
+.animate-beam-sweep {
+  animation: beam-sweep 19s ease-in-out infinite;
+}
+
 /* Hero load entrance + ambient breathing */
 @keyframes hero-enter {
   0% {
@@ -330,6 +536,11 @@
   animation: orbit-streak 8s linear infinite;
 }
 
+.animate-orbit-streak-reverse {
+  stroke-dasharray: 65 415;
+  animation: orbit-streak 11s linear infinite reverse;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -384,8 +595,23 @@
   .animate-hero-breathe,
   .animate-orbit-tilt,
   .animate-orbit-streak,
+  .animate-orbit-streak-reverse,
+  .animate-text-shimmer,
+  .animate-caret,
+  .animate-underline-draw,
+  .animate-float-gentle,
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-particle-rise,
+  .animate-beam-sweep,
+  .btn-sheen::before,
   .border-trace::before {
     animation: none;
+  }
+
+  .animate-text-shimmer {
+    background-clip: border-box;
+    color: inherit;
   }
 
   .choice-card,

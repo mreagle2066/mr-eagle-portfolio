@@ -78,13 +78,16 @@ export function HighlightStats() {
               </div>
               <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-[#FFF7EB] sm:text-4xl">
                 Built across teams,{" "}
-                <span className="italic text-[#F5C156]">lanes, and years</span>.
+                <span className="animate-text-shimmer bg-gradient-to-r from-[#F5C156] via-[#FFF3D6] to-[#5CC0D4] italic">
+                  lanes, and years
+                </span>
+                .
               </h2>
             </div>
 
             <SectionLink
               sectionId="contact"
-              className="group inline-flex shrink-0 items-center gap-2.5 self-start rounded-full bg-[#F5C156] px-7 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7EB] md:self-auto"
+              className="btn-sheen group inline-flex shrink-0 items-center gap-2.5 self-start rounded-full bg-[#F5C156] px-7 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7EB] md:self-auto"
             >
               Start Your Campaign
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

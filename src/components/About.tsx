@@ -68,7 +68,10 @@ export function About() {
               </div>
               <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-[#F3ECE0] sm:text-4xl lg:text-[2.75rem]">
                 I build for teams that are shaping{" "}
-                <span className="italic text-[#F5C156]">what comes next</span>.
+                <span className="animate-text-shimmer bg-gradient-to-r from-[#F5C156] via-[#FFF3D6] to-[#5CC0D4] italic">
+                  what comes next
+                </span>
+                .
               </h2>
 
               <div className="mt-7 space-y-5 text-base leading-relaxed text-[#D8E7EC]/88">
@@ -93,14 +96,13 @@ export function About() {
                   Core focus
                 </p>
                 <ul className="mt-4 grid gap-3.5 sm:grid-cols-2">
-                  {ABOUT_FOCUS_POINTS.map((point) => (
-                    <li
-                      key={point}
-                      className="card-surface flex items-start gap-3 rounded-2xl border border-[#F5C156]/22 p-4 text-sm leading-relaxed text-[#F3ECE0] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C156]/60"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5CC0D4]" />
-                      <span>{point}</span>
-                    </li>
+                  {ABOUT_FOCUS_POINTS.map((point, idx) => (
+                    <Reveal key={point} delayMs={idx * 65} variant="scale">
+                      <li className="hover-sheen card-surface flex h-full items-start gap-3 rounded-2xl border border-[#F5C156]/22 p-4 text-sm leading-relaxed text-[#F3ECE0] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5C156]/60">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5CC0D4]" />
+                        <span>{point}</span>
+                      </li>
+                    </Reveal>
                   ))}
                 </ul>
               </div>

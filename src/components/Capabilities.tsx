@@ -96,7 +96,9 @@ export function Capabilities() {
               </div>
               <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-[#F3ECE0] sm:text-4xl lg:text-[2.75rem]">
                 A full-stack view{" "}
-                <span className="italic text-[#F5C156]">of growth</span>
+                <span className="animate-text-shimmer bg-gradient-to-r from-[#F5C156] via-[#FFF3D6] to-[#5CC0D4] italic">
+                  of growth
+                </span>
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#D8E7EC]/85">
@@ -122,7 +124,7 @@ export function Capabilities() {
               <Reveal key={cap.number} delayMs={idx * 65}>
                 <div
                   style={cardVars}
-                  className="capability-card group flex h-full min-h-[17rem] flex-col rounded-[1.5rem] p-6 sm:p-7"
+                  className="capability-card hover-sheen group flex h-full min-h-[17rem] flex-col rounded-[1.5rem] p-6 sm:p-7"
                 >
                   <div aria-hidden="true" className="capability-glow" />
                   <div

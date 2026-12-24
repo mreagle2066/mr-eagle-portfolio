@@ -20,7 +20,9 @@ export function WorkSection() {
               </div>
               <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-[#FFF7EB] sm:text-4xl lg:text-[2.75rem]">
                 The work{" "}
-                <span className="italic text-[#F5C156]">behind the profile</span>
+                <span className="animate-text-shimmer bg-gradient-to-r from-[#F5C156] via-[#FFF3D6] to-[#5CC0D4] italic">
+                  behind the profile
+                </span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#FFF7EB]/88 sm:text-base">
@@ -48,7 +50,7 @@ export function WorkSection() {
                 }
               >
                 <article
-                  className={`card-surface group relative flex h-full flex-col overflow-hidden rounded-3xl text-[#F3ECE0] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
+                  className={`hover-sheen card-surface group relative flex h-full flex-col overflow-hidden rounded-3xl text-[#F3ECE0] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
                     isFeaturedCurrent
                       ? "border-trace border border-[#F5C156]/35"
                       : "corner-marks border border-[#F5C156]/25 hover:border-[#F5C156]/70"

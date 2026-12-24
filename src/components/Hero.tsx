@@ -5,6 +5,49 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { IDENTITY_SLIDES, MARQUEE_TEAMS } from "@/data/portfolio";
 import { SectionLink } from "./SectionLink";
 
+const HEADLINE_ANCHOR = "Helping founders ";
+const HEADLINE_LEAD = "Helping founders position, launch, and ";
+const HEADLINE_ACCENT = "grow bold tech";
+const HEADLINE_DOT = ".";
+const TOTAL_HEADLINE_CHARS =
+  HEADLINE_LEAD.length + HEADLINE_ACCENT.length + HEADLINE_DOT.length;
+
+function TypewriterSlice({
+  text,
+  startOffset,
+  typedCount,
+  includeEndCaret = false,
+}: {
+  text: string;
+  startOffset: number;
+  typedCount: number;
+  includeEndCaret?: boolean;
+}) {
+  const localCount = Math.max(
+    0,
+    Math.min(text.length, typedCount - startOffset)
+  );
+  const caretHere =
+    typedCount >= startOffset &&
+    (typedCount < startOffset + text.length ||
+      (includeEndCaret && typedCount === startOffset + text.length));
+
+  return (
+    <>
+      <span>{text.slice(0, localCount)}</span>
+      {caretHere && (
+        <span
+          aria-hidden="true"
+          className="relative inline-block w-0 overflow-visible align-baseline"
+        >
+          <span className="animate-caret inline-block h-[0.84em] w-[3px] translate-y-[0.06em] rounded-full bg-[#F5C156]" />
+        </span>
+      )}
+      <span className="select-none opacity-0">{text.slice(localCount)}</span>
+    </>
+  );
+}
+
 interface HeroProps {
   activeIdentity: number;
   onSelectIdentity: (index: number) => void;
@@ -17,6 +60,7 @@ export function Hero({
   onPauseChange,
 }: HeroProps) {
   const [scrollY, setScrollY] = useState(0);
+  const [typedCount, setTypedCount] = useState(0);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -48,8 +92,55 @@ export function Hero({
     };
   }, []);
 
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      setTypedCount(TOTAL_HEADLINE_CHARS);
+      return;
+    }
+
+    let timeoutId: ReturnType<typeof setTimeout>;
+    let cancelled = false;
+    let count = 0;
+    let direction: "forward" | "backward" = "forward";
+
+    const step = () => {
+      if (cancelled) return;
+
+      if (direction === "forward") {
+        count += 1;
+        setTypedCount(count);
+        if (count >= TOTAL_HEADLINE_CHARS) {
+          direction = "backward";
+          timeoutId = setTimeout(step, 5200);
+          return;
+        }
+        timeoutId = setTimeout(step, 36);
+      } else {
+        count -= 1;
+        setTypedCount(count);
+        if (count <= HEADLINE_ANCHOR.length) {
+          direction = "forward";
+          timeoutId = setTimeout(step, 320);
+          return;
+        }
+        timeoutId = setTimeout(step, 18);
+      }
+    };
+
+    timeoutId = setTimeout(step, 180);
+    return () => {
+      cancelled = true;
+      clearTimeout(timeoutId);
+    };
+  }, []);
+
   const cardShift = scrollY * -0.03;
   const backdropShift = scrollY * 0.045;
+  const underlineVisible =
+    typedCount >= HEADLINE_LEAD.length + HEADLINE_ACCENT.length;
 
   return (
     <section
@@ -77,30 +168,50 @@ export function Hero({
               </span>
             </div>
 
-            <h1
-              style={{ animationDelay: "90ms" }}
-              className="animate-hero-enter mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.65rem]"
-            >
-              Helping founders position, launch, and{" "}
-              <span className="whitespace-nowrap">
-                <span className="relative inline-block italic text-[#5CC0D4]">
-                  grow bold tech
-                  <svg
-                    viewBox="0 0 260 18"
-                    fill="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M3 12.5C64 4.5 162 2.5 257 10.5"
-                      stroke="#C96524"
-                      strokeWidth="4.5"
-                      strokeLinecap="round"
+            <h1 className="mt-6 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.65rem]">
+              <span className="sr-only">
+                Helping founders position, launch, and grow bold tech.
+              </span>
+              <span aria-hidden="true">
+                <TypewriterSlice
+                  text={HEADLINE_LEAD}
+                  startOffset={0}
+                  typedCount={typedCount}
+                />
+                <span className="whitespace-nowrap">
+                  <span className="relative inline-block italic text-[#5CC0D4]">
+                    <TypewriterSlice
+                      text={HEADLINE_ACCENT}
+                      startOffset={HEADLINE_LEAD.length}
+                      typedCount={typedCount}
                     />
-                  </svg>
+                    <svg
+                      viewBox="0 0 260 18"
+                      fill="none"
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -bottom-1.5 left-0 w-full transition-opacity duration-300 ${
+                        underlineVisible ? "opacity-100" : "opacity-0"
+                      }`}
+                      preserveAspectRatio="none"
+                    >
+                      <path
+                        d="M3 12.5C64 4.5 162 2.5 257 10.5"
+                        stroke="#C96524"
+                        strokeWidth="4.5"
+                        strokeLinecap="round"
+                        className={
+                          underlineVisible ? "animate-underline-draw" : ""
+                        }
+                      />
+                    </svg>
+                  </span>
+                  <TypewriterSlice
+                    text={HEADLINE_DOT}
+                    startOffset={HEADLINE_LEAD.length + HEADLINE_ACCENT.length}
+                    typedCount={typedCount}
+                    includeEndCaret
+                  />
                 </span>
-                .
               </span>
             </h1>
 
@@ -110,7 +221,7 @@ export function Hero({
             >
               <SectionLink
                 sectionId="contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
+                className="btn-sheen group inline-flex items-center gap-2 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C96524] hover:text-[#FFF7EB]"
               >
                 Work with me
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -134,33 +245,35 @@ export function Hero({
           >
             {/* Tight wrapper so orbital arcs, offset brown frame & badges hug ONLY the square portrait */}
             <div className="relative my-5 sm:my-0">
-              {/* Top availability badge with live pulse anchored to portrait edge */}
+              {/* Top availability badge with live pulse & subtle float */}
               <div
                 style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
-                className="absolute -top-3.5 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-3.5 py-1.5 shadow-warm will-change-transform sm:-top-4 sm:left-6 sm:px-4"
+                className="absolute -top-3.5 left-4 z-20 will-change-transform sm:-top-4 sm:left-6"
               >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
-                </span>
-                <span className="text-xs font-medium text-[#F3ECE0]">
-                  Available for the right build
-                </span>
+                <div className="animate-float-gentle inline-flex items-center gap-2 rounded-full border border-[#5CC0D4]/35 bg-[#17323D] px-3.5 py-1.5 shadow-warm sm:px-4">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+                  </span>
+                  <span className="text-xs font-medium text-[#F3ECE0]">
+                    Available for the right build
+                  </span>
+                </div>
               </div>
 
-              {/* Subtle animated SVG orbital arc halo behind portrait */}
+              {/* Dual-layer animated SVG orbital arc halo behind portrait */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 500 500"
                 fill="none"
-                className="animate-orbit-tilt pointer-events-none absolute -inset-6 z-0 h-[calc(100%+3rem)] w-[calc(100%+3rem)] opacity-65 sm:-inset-8 sm:h-[calc(100%+4rem)] sm:w-[calc(100%+4rem)]"
+                className="animate-orbit-tilt pointer-events-none absolute -inset-6 z-0 h-[calc(100%+3rem)] w-[calc(100%+3rem)] opacity-75 sm:-inset-8 sm:h-[calc(100%+4rem)] sm:w-[calc(100%+4rem)]"
               >
                 <ellipse
                   cx="250"
                   cy="250"
                   rx="236"
                   ry="168"
-                  stroke="rgba(245, 193, 86, 0.22)"
+                  stroke="rgba(245, 193, 86, 0.24)"
                   strokeWidth="1"
                 />
                 <ellipse
@@ -169,7 +282,7 @@ export function Hero({
                   rx="236"
                   ry="168"
                   stroke="#F5C156"
-                  strokeWidth="1.5"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   className="animate-orbit-streak"
                 />
@@ -178,8 +291,18 @@ export function Hero({
                   cy="250"
                   rx="202"
                   ry="236"
-                  stroke="rgba(92, 192, 212, 0.16)"
+                  stroke="rgba(92, 192, 212, 0.18)"
                   strokeWidth="1"
+                />
+                <ellipse
+                  cx="250"
+                  cy="250"
+                  rx="202"
+                  ry="236"
+                  stroke="#5CC0D4"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  className="animate-orbit-streak-reverse"
                 />
               </svg>
 
@@ -247,15 +370,21 @@ export function Hero({
                   </p>
                 </div>
               </div>
-              {/* Lower badge anchored to bottom-right of portrait frame on mobile & desktop */}
+
+              {/* Lower badge anchored to bottom-right with subtle out-of-phase float */}
               <div
                 style={{ transform: `translate3d(0, ${cardShift}px, 0)` }}
-                className="absolute -bottom-3.5 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#241C15] px-3.5 py-1.5 shadow-warm will-change-transform sm:-bottom-4 sm:right-6 sm:px-4 sm:py-2"
+                className="absolute -bottom-3.5 right-4 z-20 will-change-transform sm:-bottom-4 sm:right-6"
               >
-                <span className="h-2 w-2 rounded-full bg-[#C96524]" />
-                <span className="text-xs font-semibold tracking-wide text-[#F3ECE0]">
-                  Position · Build · Grow
-                </span>
+                <div
+                  style={{ animationDelay: "-2.75s" }}
+                  className="animate-float-gentle inline-flex items-center gap-2 rounded-full border border-[#F5C156]/30 bg-[#241C15] px-3.5 py-1.5 shadow-warm sm:px-4 sm:py-2"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#C96524]" />
+                  <span className="text-xs font-semibold tracking-wide text-[#F3ECE0]">
+                    Position · Build · Grow
+                  </span>
+                </div>
               </div>
             </div>
           </div>

@@ -19,7 +19,10 @@ export function Approach() {
             </div>
             <h2 className="mt-4 font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-[#FFF7EB] sm:text-4xl lg:text-[2.75rem]">
               Good marketing should feel like{" "}
-              <span className="italic text-[#F5C156]">momentum</span>.
+              <span className="animate-text-shimmer bg-gradient-to-r from-[#F5C156] via-[#FFF3D6] to-[#5CC0D4] italic">
+                momentum
+              </span>
+              .
             </h2>
           </div>
         </Reveal>

@@ -5,6 +5,7 @@ import { IDENTITY_SLIDES } from "@/data/portfolio";
 import { isSectionRoute, type SectionRoute } from "@/lib/sections";
 import { scrollToSection } from "./SectionLink";
 import { ScrollProgress } from "./ScrollProgress";
+import { AmbientBackdrop } from "./AmbientBackdrop";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { HighlightStats } from "./HighlightStats";
@@ -68,10 +69,11 @@ export function PortfolioPage({ initialSection }: PortfolioPageProps) {
   }, [identityPaused]);
 
   return (
-    <div className="min-h-screen bg-[#16110D] text-[#F3ECE0]">
+    <div className="relative min-h-screen bg-[#16110D] text-[#F3ECE0]">
+      <AmbientBackdrop />
       <ScrollProgress />
       <Navbar activeIdentity={activeIdentity} />
-      <main>
+      <main className="relative z-10">
         <Hero
           activeIdentity={activeIdentity}
           onSelectIdentity={setActiveIdentity}

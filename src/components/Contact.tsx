@@ -65,7 +65,10 @@ export function Contact() {
 
                 <h2 className="mx-auto mt-6 max-w-3xl font-serif text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#F3ECE0] sm:text-5xl lg:text-[3.25rem]">
                   The next breakout product{" "}
-                  <span className="italic text-[#F5C156]">could be yours</span>.
+                  <span className="animate-text-shimmer bg-gradient-to-r from-[#F5C156] via-[#FFF3D6] to-[#5CC0D4] italic">
+                    could be yours
+                  </span>
+                  .
                 </h2>
 
                 <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#C8BBA8] sm:text-lg">
@@ -81,7 +84,7 @@ export function Contact() {
                   href={BRAND.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="choice-card group flex flex-col justify-between rounded-[1.5rem] p-6 text-left sm:p-7"
+                  className="choice-card hover-sheen group flex flex-col justify-between rounded-[1.5rem] p-6 text-left sm:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -109,7 +112,7 @@ export function Contact() {
                       <span>No forms</span>
                     </div>
 
-                    <div className="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] transition-colors duration-200 group-hover:bg-[#C96524] group-hover:text-[#FFF7EB]">
+                    <div className="btn-sheen mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#F5C156] px-6 py-3.5 text-sm font-semibold text-[#14100C] transition-colors duration-200 group-hover:bg-[#C96524] group-hover:text-[#FFF7EB]">
                       <span>Send a Message on Telegram</span>
                       <SocialIcon id="telegram" />
                     </div>
@@ -120,7 +123,7 @@ export function Contact() {
                   href={BRAND.calendlyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="choice-card group flex flex-col justify-between rounded-[1.5rem] p-6 text-left sm:p-7"
+                  className="choice-card hover-sheen group flex flex-col justify-between rounded-[1.5rem] p-6 text-left sm:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
