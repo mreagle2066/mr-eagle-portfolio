@@ -62,7 +62,7 @@ export function PortfolioPage({ initialSection }: PortfolioPageProps) {
 
     const timer = setInterval(() => {
       setActiveIdentity((prev) => (prev + 1) % IDENTITY_SLIDES.length);
-    }, 4500);
+    }, 2200);
 
     return () => clearInterval(timer);
   }, [identityPaused]);

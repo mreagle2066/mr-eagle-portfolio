@@ -205,7 +205,7 @@ export function Hero({
                       src={slide.src}
                       alt={slide.alt}
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-700 ease-in-out ${
+                      className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition} transition-all duration-500 ease-in-out ${
                         isActive
                           ? "opacity-100 scale-100"
                           : "pointer-events-none opacity-0 scale-[1.03]"
