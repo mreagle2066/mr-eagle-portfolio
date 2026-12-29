@@ -5,7 +5,6 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { IDENTITY_SLIDES, MARQUEE_TEAMS } from "@/data/portfolio";
 import { SectionLink } from "./SectionLink";
 
-const HEADLINE_ANCHOR = "Helping founders ";
 const HEADLINE_LEAD = "Helping founders position, launch, and ";
 const HEADLINE_ACCENT = "grow bold tech";
 const HEADLINE_DOT = ".";
@@ -16,21 +15,17 @@ function TypewriterSlice({
   text,
   startOffset,
   typedCount,
-  includeEndCaret = false,
 }: {
   text: string;
   startOffset: number;
   typedCount: number;
-  includeEndCaret?: boolean;
 }) {
   const localCount = Math.max(
     0,
     Math.min(text.length, typedCount - startOffset)
   );
   const caretHere =
-    typedCount >= startOffset &&
-    (typedCount < startOffset + text.length ||
-      (includeEndCaret && typedCount === startOffset + text.length));
+    typedCount >= startOffset && typedCount < startOffset + text.length;
 
   return (
     <>
@@ -104,29 +99,13 @@ export function Hero({
     let timeoutId: ReturnType<typeof setTimeout>;
     let cancelled = false;
     let count = 0;
-    let direction: "forward" | "backward" = "forward";
 
     const step = () => {
       if (cancelled) return;
-
-      if (direction === "forward") {
-        count += 1;
-        setTypedCount(count);
-        if (count >= TOTAL_HEADLINE_CHARS) {
-          direction = "backward";
-          timeoutId = setTimeout(step, 5200);
-          return;
-        }
-        timeoutId = setTimeout(step, 11);
-      } else {
-        count -= 1;
-        setTypedCount(count);
-        if (count <= HEADLINE_ANCHOR.length) {
-          direction = "forward";
-          timeoutId = setTimeout(step, 260);
-          return;
-        }
-        timeoutId = setTimeout(step, 10);
+      count += 1;
+      setTypedCount(count);
+      if (count < TOTAL_HEADLINE_CHARS) {
+        timeoutId = setTimeout(step, 14);
       }
     };
 
@@ -209,7 +188,6 @@ export function Hero({
                     text={HEADLINE_DOT}
                     startOffset={HEADLINE_LEAD.length + HEADLINE_ACCENT.length}
                     typedCount={typedCount}
-                    includeEndCaret
                   />
                 </span>
               </span>
